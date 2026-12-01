@@ -1,1130 +1,815 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="HORTCO — India's trusted growing partner. Dependable products, living companions, and the knowledge to make them thrive.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HORTCO — India's Trusted Growing Partner</title>
+<meta name="description" content="Dependable products, living companions, and the knowledge to make them thrive. ZOILA indoor plants, growing media, and design services.">
 <link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap">
 <style>
-/* ═══ TOKENS ══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   TOKENS  –  from brand document
+═══════════════════════════════════════════════════════════ */
 :root{
-  --ivory:#F5F2EA;--ivory-d:#EDE9DE;--ivory-dd:#E3DFCF;
-  --green:#314A36;--green-mid:#3D5C43;--green-pale:#EEF3EF;
-  --beige:#B5A17D;--beige-lt:#F0EAD6;
-  --charcoal:#282923;--text2:#4A4A3D;--textm:#7A7A68;
-  --white:#FFFFFF;--border:#E0DDD4;
-  --sh-sm:0 2px 8px rgba(40,41,35,.06);--sh-md:0 8px 32px rgba(40,41,35,.10);--sh-lg:0 24px 64px rgba(40,41,35,.15);
-  --nav-h:88px;--ease:cubic-bezier(.4,0,.2,1);--ease-o:cubic-bezier(0,0,.2,1);
-  color-scheme:light;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ivory:#181814;--ivory-d:#222220;--ivory-dd:#2A2A26;
-  --white:#222220;--charcoal:#EDE9DF;--text2:#ADA998;--textm:#6E6E5E;
-  --border:#38362E;--green-pale:#1A2B1D;--beige-lt:#252218;color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --ivory:#181814;--ivory-d:#222220;--ivory-dd:#2A2A26;
-  --white:#222220;--charcoal:#EDE9DF;--text2:#ADA998;--textm:#6E6E5E;
-  --border:#38362E;--green-pale:#1A2B1D;--beige-lt:#252218;color-scheme:dark;
+  --ivory:#F5F2EA;      /* Warm Ivory    */
+  --ivory-d:#EDE8DC;
+  --green:#314A36;      /* Forest Green  */
+  --green-dark:#1e2f22;
+  --green-pale:#EDF1EC;
+  --beige:#B5A17D;      /* Earth Beige   */
+  --charcoal:#282923;   /* Charcoal      */
+  --border:#E2DDD3;
+  --nav-h:68px;
+  --ease:cubic-bezier(.22,.68,0,1.2);
+  --ease-out:cubic-bezier(.16,1,.3,1);
 }
 
-/* ═══ RESET ═══════════════════════════════════════════════════════════════ */
+/* ═══ RESET */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.6;color:var(--charcoal);background:var(--ivory);overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}
+html{scroll-behavior:smooth}
+body{font-family:'General Sans',system-ui,sans-serif;background:var(--ivory);color:var(--charcoal);overflow-x:hidden}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-button{cursor:pointer;border:none;background:none;font-family:inherit}
-ul{list-style:none}
 
-/* ═══ LAYOUT ══════════════════════════════════════════════════════════════ */
-.wrap{
-  width:100%;max-width:1360px;margin:0 auto;
-  padding-left:max(48px,env(safe-area-inset-left,0px));
-  padding-right:max(48px,env(safe-area-inset-right,0px));
-}
-@media(max-width:768px){.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));}}
-
-/* ═══ ANNOUNCE ════════════════════════════════════════════════════════════ */
-.announce{
-  background:var(--charcoal);color:rgba(245,242,234,.55);
-  text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.04em;
-}
-.announce strong{color:var(--ivory)}
-.announce a{color:var(--beige);text-decoration:underline;text-underline-offset:2px}
-
-/* ═══ NAV — bigger logo ═══════════════════════════════════════════════════ */
+/* ═══ NAV */
 .nav{
-  position:sticky;top:0;z-index:300;
+  position:sticky;top:0;z-index:200;height:var(--nav-h);
   background:var(--ivory);border-bottom:1px solid var(--border);
-  transition:box-shadow .3s var(--ease),background .3s;
+  transition:background .35s,border-color .35s,box-shadow .35s;
 }
-.nav.scrolled{background:rgba(245,242,234,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--sh-sm)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:24px}
-/* BIG LOGO */
-.nav-logo a{display:flex;align-items:center}
-.nav-logo img{height:64px;width:auto;transition:opacity .2s}
-.nav-logo img:hover{opacity:.8}
-.nav-logo-txt{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--green)}
-.nav-links{display:flex;align-items:center;gap:0;flex:1;justify-content:center}
-.nav-links a{
-  font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--text2);
-  padding:8px 18px;transition:color .2s;white-space:nowrap;
+.nav.scrolled{box-shadow:0 2px 24px rgba(40,41,35,.07)}
+.nav-inner{
+  max-width:1400px;margin:0 auto;padding:0 36px;
+  height:100%;display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:32px;
 }
-.nav-links a:hover{color:var(--green)}
-.nav-right{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.nav-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--charcoal);transition:background .2s;position:relative}
-.nav-btn:hover{background:var(--ivory-d)}
-.cart-dot{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:var(--green);color:var(--ivory);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.ham{display:none;align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;flex-direction:column;gap:4.5px;padding:8px}
-.ham span{display:block;height:1.5px;width:22px;background:var(--charcoal);transition:all .25s}
-@media(max-width:980px){.nav-links{display:none}.ham{display:flex}}
+.nav-logo{position:relative;display:block;width:166px;height:32px;overflow:hidden}
+.nav-logo img{position:absolute;left:-18px;top:-88px;width:201px;height:201px;max-width:none}
+.nav-logo-txt{font-size:36px;font-weight:600;letter-spacing:-.03em;color:var(--charcoal)}
+.nav-links{display:flex;gap:32px;list-style:none;justify-content:center}
+.nav-links>li{position:relative}
+.nav-links>li>a{
+  display:flex;align-items:center;gap:5px;
+  font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  color:rgba(40,41,35,.65);position:relative;transition:color .2s;
+}
+.nav-links>li>a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;
+  height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .3s var(--ease-out);
+}
+.nav-links>li>a:hover{color:var(--charcoal)}
+.nav-links>li>a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-caret{width:9px;height:9px;flex-shrink:0;transition:transform .25s var(--ease-out)}
+.nav-links>li:hover .nav-caret{transform:rotate(180deg)}
+.nav-dd{
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  padding-top:14px;min-width:230px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .22s var(--ease-out),visibility .22s;
+}
+.nav-links>li:hover .nav-dd{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dd-card{
+  background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(40,41,35,.16);
+  padding:8px;display:flex;flex-direction:column;gap:2px;
+  transform:translateY(6px);transition:transform .22s var(--ease-out);
+}
+.nav-links>li:hover .nav-dd-card{transform:translateY(0)}
+.nav-dd a{
+  padding:11px 16px;border-radius:9px;font-size:13.5px;font-weight:500;
+  color:var(--charcoal);white-space:nowrap;transition:background .15s,color .15s;
+}
+.nav-dd a::after{display:none}
+.nav-dd a:hover{background:var(--green-pale);color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.nav-wa{
+  display:flex;align-items:center;gap:7px;
+  background:#1AB554;color:#fff;
+  padding:10px 20px;border-radius:5px;
+  font-size:13px;font-weight:500;letter-spacing:.01em;
+  transition:all .25s var(--ease);
+}
+.nav-wa:hover{background:#149647;transform:translateY(-1px)}
+.nav-burger{
+  display:none;width:26px;height:18px;flex-direction:column;justify-content:space-between;
+  cursor:pointer;background:none;border:none;padding:0;flex-shrink:0;
+}
+.nav-burger span{display:block;width:100%;height:2px;background:var(--charcoal);border-radius:1px;transition:transform .25s var(--ease-out),opacity .2s}
+.nav.menu-open .nav-burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav.menu-open .nav-burger span:nth-child(2){opacity:0}
+.nav.menu-open .nav-burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
-/* Mobile menu */
-.mm{position:fixed;inset:0;z-index:500;background:var(--ivory);padding:20px;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column}
-.mm.open{transform:translateX(0)}
-.mm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
-.mm-head img{height:44px;width:auto}
-.mm-head-txt{font-size:22px;font-weight:700;color:var(--green)}
-.mm-links a{display:block;font-size:26px;font-weight:600;padding:14px 0;border-bottom:1px solid var(--border);color:var(--charcoal);transition:color .2s}
-.mm-links a:hover{color:var(--green)}
-.mm-close{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-
-/* ═══ HERO ════════════════════════════════════════════════════════════════ */
-.hero{
-  display:grid;grid-template-columns:48fr 52fr;
-  min-height:calc(100vh - var(--nav-h) - 38px);
-  min-height:calc(100svh - var(--nav-h) - 38px);
+/* ═══ HERO — Section 1, 4-column banner with click-to-slide arrows (no auto-scroll) */
+.hero-filmstrip{
+  position:relative;background:#fff;
+  height:calc(100svh - var(--nav-h));
+  height:calc(100vh - var(--nav-h));
+  display:flex;flex-direction:column;
   overflow:hidden;
 }
-.hero-left{
-  background:var(--green);display:flex;flex-direction:column;justify-content:center;
-  padding:72px max(48px,env(safe-area-inset-left,0px)) 72px;
-  position:relative;overflow:hidden;
+.hero-strip{
+  position:relative;flex:1 1 auto;min-height:0;overflow:hidden;
 }
-.hero-left::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 70% at 10% 90%,rgba(20,30,22,.4) 0%,transparent 60%);
-  pointer-events:none;
+.hero-track{
+  display:flex;height:100%;width:100%;
+  transition:transform .5s var(--ease-out);
 }
-/* ★ BIG LOGO in hero */
-.hero-brand{position:relative;z-index:1;margin-bottom:40px}
-.hero-brand img{
-  height:80px;width:auto;
-  filter:brightness(0) invert(1);opacity:.88;
+.hero-panel{position:relative;flex:0 0 25%;height:100%;overflow:hidden}
+.hero-panel img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform .6s var(--ease-out);
 }
-.hero-brand-txt{font-size:38px;font-weight:700;letter-spacing:-.025em;color:rgba(245,242,234,.85)}
-.hero-content{position:relative;z-index:1}
-.hero-sup{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--beige);margin-bottom:20px;opacity:.8}
-.hero-h{
-  font-size:clamp(44px,4.8vw,76px);font-weight:700;line-height:1.0;
-  letter-spacing:-.03em;color:var(--ivory);text-wrap:balance;margin-bottom:24px;
+.hero-panel:hover img{transform:scale(1.045)}
+.hero-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:6;
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  background:rgba(40,41,35,.55);backdrop-filter:blur(6px);color:#fff;cursor:pointer;
+  border:none;border-radius:50%;transition:background .2s;
 }
-.hero-p{font-size:17px;line-height:1.75;color:rgba(245,242,234,.5);max-width:400px;margin-bottom:40px}
-.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.btn-hero{
-  display:inline-flex;align-items:center;gap:9px;padding:15px 28px;
-  background:var(--ivory);color:var(--green);border-radius:4px;
-  font-size:15px;font-weight:700;letter-spacing:.01em;transition:all .25s var(--ease);
+.hero-nav:hover{background:var(--green)}
+.hero-nav.prev{left:16px}
+.hero-nav.next{right:16px}
+.hero-caption{
+  flex:0 0 auto;width:100%;
+  max-width:1400px;margin:0 auto;padding:26px 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;
 }
-.btn-hero:hover{background:var(--ivory-d);transform:translateY(-1px);box-shadow:var(--sh-md)}
-.btn-hero-outline{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:14px 0;color:rgba(245,242,234,.4);font-size:15px;font-weight:500;
-  border-bottom:1px solid rgba(245,242,234,.2);transition:color .2s,border-color .2s;
+.hero-cap-left{flex:1;min-width:280px}
+.hero-cap-eyebrow{
+  display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--beige);font-weight:600;margin-bottom:8px;
 }
-.btn-hero-outline:hover{color:var(--ivory);border-color:rgba(245,242,234,.5)}
-.hero-right{position:relative;overflow:hidden;background:var(--ivory-d)}
-.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 8s linear}
-.hero-right:hover img{transform:scale(1.04)}
-/* floating product card */
-.hero-float{
-  position:absolute;bottom:28px;left:28px;
-  background:rgba(245,242,234,.92);backdrop-filter:blur(12px);
-  border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh-md);
+.hero-cap-title{
+  font-size:clamp(22px,2.8vw,36px);font-weight:600;letter-spacing:-.01em;
+  text-transform:uppercase;color:var(--charcoal);line-height:1.1;margin-bottom:8px;
 }
-.hf-img{width:46px;height:46px;border-radius:7px;overflow:hidden;flex-shrink:0;background:var(--ivory-d)}
-.hf-img img{width:100%;height:100%;object-fit:cover}
-.hf-name{font-size:13.5px;font-weight:700;color:var(--charcoal)}
-.hf-sub{font-size:12px;color:var(--textm);margin-top:1px}
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-left{padding:52px 20px 56px;min-height:72svh}
-  .hero-right{height:65vw;max-height:420px}
-  .hero-brand img{height:60px}
-  .nav-logo img{height:48px}
+.hero-cap-text{
+  font-size:15.5px;color:var(--charcoal);line-height:1.6;
+  max-width:460px;
 }
+.hero-cap-cta{
+  display:inline-flex;align-items:center;gap:10px;flex-shrink:0;
+  background:var(--charcoal);color:#fff;
+  padding:16px 30px;border-radius:5px;
+  font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;
+  transition:all .25s var(--ease);white-space:nowrap;
+}
+.hero-cap-cta:hover{background:var(--green);transform:translateY(-2px)}
 
-/* ═══ MARQUEE ══════════════════════════════════════════════════════════════ */
-.marquee-wrap{overflow:hidden;padding:14px 0;background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.marquee-track{display:flex;align-items:center;width:max-content;animation:marquee 32s linear infinite}
-.marquee-track:hover{animation-play-state:paused}
-.mi{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--textm);padding:0 36px;white-space:nowrap}
-.md{color:var(--beige);font-size:16px;line-height:1}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ═══ SECTION COMMONS ═════════════════════════════════════════════════════ */
-.sec-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--beige);display:block;margin-bottom:12px}
-.sec-h{font-size:clamp(30px,3.2vw,48px);font-weight:700;letter-spacing:-.022em;line-height:1.08;color:var(--charcoal);text-wrap:balance}
-.sec-p{font-size:16.5px;color:var(--text2);line-height:1.75}
-.sec-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--green);border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:gap .2s var(--ease)}
-.sec-link:hover{gap:11px}
-.sec-head{margin-bottom:52px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-
-/* ═══ SHOP BY COLLECTION (5 category tiles) ═══════════════════════════════ */
-.categories{padding:80px 0;background:var(--ivory)}
-.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.cat-card{
-  display:block;text-decoration:none;border-radius:14px;overflow:hidden;
-  position:relative;aspect-ratio:3/4;cursor:pointer;
-  transition:transform .3s var(--ease),box-shadow .3s;
-}
-.cat-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
-.cat-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px}
-.cat-bg.zoila{background:linear-gradient(160deg,#2A3E2D 0%,#3A5E40 100%)}
-.cat-bg.outdoor{background:linear-gradient(160deg,#3B4F28 0%,#5A7A38 100%)}
-.cat-bg.fruit{background:linear-gradient(160deg,#7A5A2A 0%,#B5852A 100%)}
-.cat-bg.harvest{background:linear-gradient(160deg,#5A3A1A 0%,#8C5A30 100%)}
-.cat-bg.garden{background:linear-gradient(160deg,#282923 0%,#484830 100%)}
-.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,15,.78) 0%,transparent 55%)}
-.cat-info{position:absolute;bottom:0;left:0;right:0;padding:20px 18px}
-.cat-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,234,.5);margin-bottom:5px}
-.cat-name{font-size:16px;font-weight:700;color:var(--ivory);line-height:1.2;margin-bottom:10px}
-.cat-arr{
-  width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(245,242,234,.35);
-  display:flex;align-items:center;justify-content:center;color:var(--ivory);
-  transition:all .2s;
-}
-.cat-card:hover .cat-arr{background:var(--ivory);color:var(--charcoal);border-color:var(--ivory)}
-/* actual plant images in category cards */
-.cat-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s var(--ease)}
-.cat-card:hover .cat-img{transform:scale(1.06)}
-@media(max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
-
-/* ═══ DISCOVER ZOILA (product strip) ══════════════════════════════════════ */
-.zoila-sec{padding:88px 0;background:var(--white);border-top:1px solid var(--border)}
-.prod-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.prod-card{
-  display:block;text-decoration:none;color:inherit;
-  background:var(--ivory);border:1px solid var(--border);border-radius:14px;overflow:hidden;
-  transition:transform .3s var(--ease),box-shadow .3s;
-}
-.prod-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
-.prod-img{aspect-ratio:3/4;overflow:hidden;background:var(--ivory-d);position:relative}
-.prod-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
-.prod-card:hover .prod-img img{transform:scale(1.055)}
-.prod-badge{
-  position:absolute;top:12px;left:12px;
-  background:rgba(245,242,234,.88);backdrop-filter:blur(6px);
-  padding:4px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);
-}
-.prod-info{padding:16px 16px 20px}
-.prod-bot{font-size:11px;font-style:italic;color:var(--textm);margin-bottom:4px}
-.prod-name{font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:4px}
-.prod-pot{font-size:12px;color:var(--textm);margin-bottom:14px}
-.prod-foot{display:flex;align-items:center;justify-content:space-between}
-.prod-price{font-size:18px;font-weight:700;color:var(--green)}
-.prod-arr{
-  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);
-  display:flex;align-items:center;justify-content:center;color:var(--charcoal);transition:all .2s;
-}
-.prod-card:hover .prod-arr{background:var(--green);border-color:var(--green);color:var(--ivory)}
-/* WhatsApp buy button */
-.btn-wa{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:14px 24px;background:#25D366;color:#fff;
-  border-radius:4px;font-size:14.5px;font-weight:700;cursor:pointer;
-  transition:all .2s var(--ease);
-}
-.btn-wa:hover{background:#1ab554;transform:translateY(-1px)}
-@media(max-width:1100px){.prod-strip{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){
-  .prod-strip{grid-template-columns:repeat(5,72vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-ms-overflow-style:none;scrollbar-width:none}
-  .prod-strip::-webkit-scrollbar{display:none}
-  .prod-card{scroll-snap-align:start}
-}
-
-/* ═══ EDITORIAL 2-COL (Growing Media + ZOILA) ═════════════════════════════ */
-.editorial{padding:88px 0;background:var(--ivory-dd);border-top:1px solid var(--border)}
-.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.ed-panel{padding:64px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px}
-.ed-panel.left{background:var(--charcoal)}
-.ed-panel.right{background:var(--green)}
-/* subtle bg image overlay */
-.ed-panel-img{position:absolute;inset:0;object-fit:cover;object-position:top center;width:100%;height:100%;opacity:.32;transition:transform .6s var(--ease)}
-.ed-panel:hover .ed-panel-img{transform:scale(1.04)}
-.ed-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,242,234,.35);margin-bottom:12px;position:relative;z-index:1}
-.ed-h{font-size:clamp(28px,2.8vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.022em;color:var(--ivory);margin-bottom:16px;text-wrap:balance;position:relative;z-index:1}
-.ed-p{font-size:15px;line-height:1.75;color:rgba(245,242,234,.4);max-width:420px;margin-bottom:32px;position:relative;z-index:1}
-.ed-cta{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:13px 24px;background:rgba(245,242,234,.1);border:1.5px solid rgba(245,242,234,.2);
-  border-radius:4px;font-size:14px;font-weight:700;color:var(--ivory);
-  transition:all .2s;width:max-content;position:relative;z-index:1;
-}
-.ed-cta:hover{background:rgba(245,242,234,.18);border-color:rgba(245,242,234,.4)}
-@media(max-width:768px){.ed-grid{grid-template-columns:1fr;gap:3px}.ed-panel{padding:40px 24px;min-height:420px}}
-
-/* ═══ HORTCO HARVEST ══════════════════════════════════════════════════════ */
-.harvest{position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center}
-.harvest-bg{position:absolute;inset:0;background:var(--charcoal)}
-.harvest-img{position:absolute;right:0;top:0;bottom:0;width:58%;height:auto;min-height:100%;object-fit:cover;opacity:.5}
-.harvest-img::after{content:''}
-.harvest-grad{position:absolute;inset:0;background:linear-gradient(to right,var(--charcoal) 40%,rgba(40,41,35,.7) 65%,transparent 85%)}
-.harvest-content{position:relative;z-index:1;padding:88px 0;width:100%}
-.harvest-inner{max-width:580px}
-.harvest-inner .sec-label{color:var(--beige)}
-.harvest-inner .sec-h{color:var(--ivory);margin-bottom:20px}
-.harvest-inner .sec-p{color:rgba(245,242,234,.48);margin-bottom:40px}
-.harvest-btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn-light{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:14px 26px;background:var(--ivory);color:var(--charcoal);
-  border-radius:4px;font-size:14.5px;font-weight:700;transition:all .2s var(--ease);
-}
-.btn-light:hover{background:var(--white);transform:translateY(-1px)}
-.btn-outline-dark{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:13px 24px;border:1.5px solid rgba(245,242,234,.2);
-  border-radius:4px;font-size:14.5px;font-weight:600;color:rgba(245,242,234,.55);
-  transition:all .2s;
-}
-.btn-outline-dark:hover{border-color:rgba(245,242,234,.5);color:var(--ivory)}
-@media(max-width:768px){.harvest-img{width:100%;opacity:.2}.harvest-content{padding:64px 0}}
-
-/* ═══ FRUIT PLANTS & GARDEN PLANTS (2 side-by-side editorial panels) ═════ */
-.twin-panels{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
-.twin-p{
-  padding:80px 56px;position:relative;overflow:hidden;
-  background:var(--ivory);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;justify-content:flex-end;min-height:480px;
-}
-.twin-p:last-child{border-right:none}
-.twin-p-bg{position:absolute;inset:0;object-fit:cover;object-position:top center;width:100%;height:100%;opacity:.22;transition:transform .5s var(--ease)}
-.twin-p:hover .twin-p-bg{transform:scale(1.04)}
-.twin-p::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(245,242,234,.96) 40%,rgba(245,242,234,.7) 70%,rgba(245,242,234,.2) 100%);pointer-events:none}
-.twin-p .sec-label{position:relative;z-index:1;margin-bottom:14px}
-.twin-p .sec-h{position:relative;z-index:1;margin-bottom:16px}
-.twin-p .sec-p{position:relative;z-index:1;margin-bottom:32px;max-width:380px}
-.twin-cta{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:13px 24px;background:var(--green);color:var(--ivory);
-  border-radius:4px;font-size:14px;font-weight:700;transition:all .2s var(--ease);
-  width:max-content;position:relative;z-index:1;
-}
-.twin-cta:hover{background:var(--green-mid);transform:translateY(-1px)}
-@media(max-width:768px){.twin-panels{grid-template-columns:1fr}.twin-p{border-right:none;border-bottom:1px solid var(--border);padding:52px 20px;min-height:360px}}
-
-/* ═══ SERVICES (3-col) ════════════════════════════════════════════════════ */
-.services{padding:96px 0;background:var(--white);border-top:1px solid var(--border)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
-.svc-card{
-  border-radius:16px;overflow:hidden;position:relative;
-  min-height:520px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s;
-}
-.svc-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
-.svc-bg{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .6s var(--ease)}
-.svc-card:hover .svc-bg{transform:scale(1.04)}
-.svc-bg-fallback{position:absolute;inset:0}
-.svc-bg-fallback.c1{background:linear-gradient(160deg,#1A2B1D 0%,#2A4030 100%)}
-.svc-bg-fallback.c2{background:linear-gradient(160deg,#2A3A1A 0%,#4A6030 100%)}
-.svc-bg-fallback.c3{background:linear-gradient(160deg,#1E251A 0%,#303820 100%)}
-.svc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,20,15,.85) 0%,rgba(15,20,15,.2) 55%,transparent 100%)}
-.svc-info{position:absolute;bottom:0;left:0;right:0;padding:32px}
-.svc-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,242,234,.4);margin-bottom:8px}
-.svc-name{font-size:22px;font-weight:700;color:var(--ivory);line-height:1.2;margin-bottom:12px}
-.svc-desc{font-size:13.5px;color:rgba(245,242,234,.45);line-height:1.6;margin-bottom:22px}
-.svc-link{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:13px;font-weight:700;color:var(--ivory);
-  border-bottom:1px solid rgba(245,242,234,.35);padding-bottom:2px;
-  transition:border-color .2s;
-}
-.svc-card:hover .svc-link{border-color:rgba(245,242,234,.8)}
-@media(max-width:768px){.svc-grid{grid-template-columns:1fr;gap:12px}.svc-card{min-height:380px}}
-
-/* ═══ WHY HORTCO (3-col) ══════════════════════════════════════════════════ */
-.why{padding:88px 0;background:var(--ivory);border-top:1px solid var(--border)}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:56px}
-.why-num{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--beige);margin-bottom:16px}
-.why-title{font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:10px;line-height:1.3}
-.why-desc{font-size:15px;color:var(--text2);line-height:1.75}
-@media(max-width:768px){.why-grid{grid-template-columns:1fr;gap:36px}}
-
-/* ═══ JOURNAL ═════════════════════════════════════════════════════════════ */
-.journal{padding:88px 0;background:var(--white);border-top:1px solid var(--border)}
-.journal-grid{display:grid;grid-template-columns:7fr 5fr 5fr;gap:20px;margin-top:52px}
-/* Featured (first) article is wider */
-.article{
-  background:var(--ivory);border:1px solid var(--border);border-radius:16px;overflow:hidden;
-  display:flex;flex-direction:column;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s;
-}
-.article:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
-.art-img{overflow:hidden;background:var(--ivory-d)}
-.article:first-child .art-img{aspect-ratio:16/9}
-.article:not(:first-child) .art-img{aspect-ratio:4/3}
-.art-img-inner{width:100%;height:100%;transition:transform .5s var(--ease)}
-.article:hover .art-img-inner{transform:scale(1.04)}
-.art-body{padding:24px;flex:1;display:flex;flex-direction:column}
-.art-tag{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:9px}
-.art-title{font-size:17px;font-weight:700;color:var(--charcoal);line-height:1.4;margin-bottom:10px;text-wrap:balance}
-.article:first-child .art-title{font-size:20px}
-.art-excerpt{font-size:13.5px;color:var(--textm);line-height:1.65;margin-bottom:20px;flex:1}
-.art-link{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:13px;font-weight:700;color:var(--green);transition:gap .2s var(--ease);
-}
-.article:hover .art-link{gap:9px}
-@media(max-width:768px){.journal-grid{grid-template-columns:1fr}}
-
-/* ═══ ABOUT STRIP ═════════════════════════════════════════════════════════ */
-.about-strip{
-  background:var(--charcoal);padding:88px 0;position:relative;overflow:hidden;
-}
-.about-strip::after{
-  content:'HORTCO';pointer-events:none;
-  position:absolute;right:-40px;bottom:-20px;
-  font-size:clamp(100px,12vw,180px);font-weight:700;letter-spacing:-.04em;line-height:1;
-  color:rgba(255,255,255,.03);white-space:nowrap;z-index:0;
-}
-.about-inner{display:grid;grid-template-columns:6fr 6fr;gap:80px;align-items:center;position:relative;z-index:1}
-.about-left .sec-label{color:var(--beige)}
-.about-left .sec-h{color:var(--ivory);margin-bottom:20px}
-.about-left .sec-p{color:rgba(245,242,234,.4);margin-bottom:40px}
-.about-stats{display:flex;gap:48px;flex-wrap:wrap}
-.about-n{font-size:36px;font-weight:700;color:var(--ivory);line-height:1}
-.about-l{font-size:12px;color:rgba(245,242,234,.3);margin-top:5px;letter-spacing:.03em}
-.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ab-img{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05)}
-.ab-img:nth-child(1){aspect-ratio:4/5}
-.ab-img:nth-child(2){aspect-ratio:4/5;margin-top:24px}
-.ab-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s var(--ease)}
-.ab-img:hover img{transform:scale(1.04)}
-@media(max-width:900px){.about-inner{grid-template-columns:1fr;gap:48px}}
-
-/* ═══ NEWSLETTER ══════════════════════════════════════════════════════════ */
-.newsletter{background:var(--green);padding:72px 0;border-top:1px solid rgba(255,255,255,.05)}
-.nl-inner{display:grid;grid-template-columns:6fr 6fr;gap:80px;align-items:center}
-.nl-left .sec-label{color:var(--beige)}
-.nl-left .sec-h{color:var(--ivory);margin-bottom:12px}
-.nl-left p{font-size:16px;color:rgba(245,242,234,.4);line-height:1.7}
-.nl-form{display:flex;gap:10px;margin-top:0}
-.nl-input{
-  flex:1;padding:14px 18px;background:rgba(245,242,234,.08);
-  border:1.5px solid rgba(245,242,234,.12);border-radius:6px;
-  font-family:inherit;font-size:15px;color:var(--ivory);outline:none;transition:border-color .2s;
-}
-.nl-input::placeholder{color:rgba(245,242,234,.22)}
-.nl-input:focus{border-color:rgba(245,242,234,.35)}
-.nl-btn{
-  padding:14px 24px;background:var(--ivory);color:var(--green);
-  border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;
-  transition:background .2s;white-space:nowrap;
-}
-.nl-btn:hover{background:var(--ivory-d)}
-@media(max-width:768px){.nl-inner{grid-template-columns:1fr;gap:36px}.nl-form{flex-direction:column}}
-
-/* ═══ FOOTER ══════════════════════════════════════════════════════════════ */
-.footer{background:var(--charcoal);border-top:1px solid rgba(245,242,234,.07);padding:64px 0 32px}
-.footer-top{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
-/* Big footer logo */
-.footer-brand img{height:80px;width:auto;filter:brightness(0) invert(1);opacity:.65;margin-bottom:20px}
-.footer-brand-txt{font-size:20px;font-weight:700;color:rgba(245,242,234,.35);margin-bottom:16px}
-.footer-tagline{font-size:20px;font-weight:600;color:rgba(245,242,234,.2);margin-bottom:12px;letter-spacing:-.01em}
-.footer-brand p{font-size:13.5px;color:rgba(245,242,234,.22);line-height:1.75;max-width:260px}
-.footer-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,234,.28);margin-bottom:16px}
-.footer-col ul{display:flex;flex-direction:column;gap:9px}
-.footer-col ul li a{font-size:13.5px;color:rgba(245,242,234,.35);transition:color .2s}
-.footer-col ul li a:hover{color:rgba(245,242,234,.8)}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;border-top:1px solid rgba(245,242,234,.07)}
-.footer-copy{font-size:12px;color:rgba(245,242,234,.2)}
-.footer-socials{display:flex;gap:20px}
-.footer-socials a{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:rgba(245,242,234,.22);transition:color .2s}
-.footer-socials a:hover{color:rgba(245,242,234,.5)}
-@media(max-width:768px){.footer-top{grid-template-columns:1fr 1fr;gap:40px}}
-
-/* ═══ FADE IN ══════════════════════════════════════════════════════════════ */
-.fade{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+/* ═══ SHARED */
+.wrap{max-width:1400px;margin:0 auto;padding:0 36px}
+.sec-label{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--beige);font-weight:600;margin-bottom:14px}
+.sec-title{font-size:clamp(28px,3.5vw,46px);font-weight:600;letter-spacing:-.03em;color:var(--charcoal);line-height:1.08}
+.fade{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
 .fade.in{opacity:1;transform:translateY(0)}
-.fd1{transition-delay:.08s}.fd2{transition-delay:.16s}.fd3{transition-delay:.24s}
-.fd4{transition-delay:.32s}.fd5{transition-delay:.40s}
+.fd1{transition-delay:.06s}.fd2{transition-delay:.13s}.fd3{transition-delay:.2s}.fd4{transition-delay:.27s}.fd5{transition-delay:.34s}
+.sec-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px}
 
-/* ═══ ZOILA LOGO BAND ═════════════════════════════════════════════════════ */
-.zoila-logo-band{background:var(--green);padding:28px 0;display:flex;align-items:center;justify-content:center;gap:24px;border-top:1px solid rgba(255,255,255,.08)}
-.zoila-logo-band img{height:36px;width:auto;filter:brightness(0) invert(1);opacity:.85}
-.zoila-logo-band-txt{font-size:14px;font-weight:600;color:rgba(245,242,234,.4);letter-spacing:.08em;text-transform:uppercase}
-/* ═══ FLOATING WHATSAPP ═══════════════════════════════════════════════════ */
-.wa-fab{
-  position:fixed;bottom:28px;right:28px;z-index:900;
-  display:flex;align-items:center;gap:10px;
-  background:#25D366;color:#fff;padding:13px 20px 13px 16px;border-radius:100px;
-  box-shadow:0 4px 20px rgba(37,211,102,.4);cursor:pointer;
-  font-family:'General Sans',-apple-system,sans-serif;font-size:14px;font-weight:700;
-  transition:transform .2s,box-shadow .2s;text-decoration:none;border:none;
+/* ═══ SECTION 2 — PRODUCTS (Cultivate Your Space) */
+.essentials-sec{padding:100px 0 160px;background:#fff}
+.ess-header{text-align:center;max-width:620px;margin:0 auto 72px}
+.ess-header .sec-label{display:block}
+.ess-header .sec-title{font-size:clamp(30px,3.8vw,48px)}
+.ess-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.ess-col{display:flex;flex-direction:column}
+.ess-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:5/4;background:#F3EDE0;margin-bottom:32px}
+.ess-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.ess-col:hover .ess-img img{transform:scale(1.03)}
+.ess-img-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(40,41,35,.3)}
+.ess-img-fallback svg{width:52px;height:52px;opacity:.5}
+.ess-img-fallback span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.ess-eyebrow{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--beige);font-weight:600;margin-bottom:14px}
+.ess-title{font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;color:var(--charcoal);line-height:1.1;margin-bottom:14px}
+.ess-text{font-size:16.5px;color:var(--charcoal);line-height:1.74;max-width:420px;margin-bottom:26px}
+.btn-dark{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--green);color:#fff;padding:14px 26px;border-radius:5px;font-size:13.5px;font-weight:500;letter-spacing:.015em;transition:all .25s var(--ease)}
+.btn-dark:hover{background:var(--green-dark);transform:translateY(-2px)}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#1AB554;color:#fff;padding:14px 26px;border-radius:5px;font-size:13.5px;font-weight:500;letter-spacing:.015em;transition:all .25s var(--ease)}
+.btn-wa:hover{background:#149647;transform:translateY(-2px)}
+
+/* ═══ ALL PRODUCTS (above Services) */
+.products-sec{padding:0 0 160px;background:#fff}
+.pgrid-wrap{position:relative;margin-top:52px}
+.pgrid{overflow:hidden}
+.pgrid-track{display:flex;gap:20px;transition:transform .5s var(--ease-out)}
+.pc{flex:0 0 calc(25% - 15px);display:flex;flex-direction:column;background:var(--ivory-d);border-radius:18px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.pc:hover{transform:translateY(-6px)}
+.pc-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--green-pale)}
+.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.pc:hover .pc-img img{transform:scale(1.06)}
+.pc-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.pc-name{font-size:16px;font-weight:600;color:var(--charcoal);letter-spacing:-.01em;margin-bottom:3px}
+.pc-variety{font-size:12px;color:rgba(40,41,35,.5);letter-spacing:.02em;margin-bottom:14px;flex:1}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.pc-price{font-size:19px;font-weight:600;color:var(--charcoal);letter-spacing:-.02em}
+.pc-actions{display:flex;gap:8px}
+.pc-view{display:flex;align-items:center;font-size:12.5px;font-weight:500;color:var(--green);padding:9px 12px;border-radius:5px;border:1px solid var(--border);transition:all .2s}
+.pc-view:hover{background:var(--green-pale)}
+.pc-wa{display:flex;align-items:center;gap:6px;background:#1AB554;color:#fff;padding:9px 14px;border-radius:5px;font-size:12.5px;font-weight:500;transition:all .2s;flex-shrink:0}
+.pc-wa:hover{background:#149647;transform:translateY(-1px)}
+.pc-wa svg{flex-shrink:0}
+.pgrid-nav{
+  position:absolute;top:35%;transform:translateY(-50%);z-index:3;
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  background:var(--charcoal);color:#fff;cursor:pointer;border:none;border-radius:5px;
+  transition:background .2s;
 }
-.wa-fab:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.5);color:#fff}
-.wa-fab svg{flex-shrink:0}
-/* ═══ TOAST ═══════════════════════════════════════════════════════════════ */
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--charcoal);color:var(--ivory);padding:11px 20px;border-radius:100px;font-size:13.5px;font-weight:500;box-shadow:var(--sh-lg);z-index:999;transition:transform .3s var(--ease-o),opacity .3s;opacity:0;white-space:nowrap}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.pgrid-nav:hover{background:var(--green)}
+.pgrid-nav.prev{left:-22px}
+.pgrid-nav.next{right:-22px}
+.pgrid-nav[disabled]{opacity:.35;cursor:default;pointer-events:none}
+
+/* ═══ SECTION 3 — SERVICES */
+.services-sec{padding:160px 0;background:var(--ivory)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.svc-card{display:flex;flex-direction:column}
+.svc-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--green-pale);margin-bottom:22px}
+.svc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.svc-card:hover .svc-img img{transform:scale(1.05)}
+.svc-title{font-size:19px;font-weight:600;color:var(--charcoal);letter-spacing:-.02em;margin-bottom:10px}
+.svc-text{font-size:15.5px;color:var(--charcoal);line-height:1.68;margin-bottom:18px}
+.svc-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green);letter-spacing:.01em;transition:gap .2s}
+.svc-link:hover{gap:11px}
+
+/* ═══ SECTION 4 — THE CULTURE (asymmetrical magazine grid) */
+.culture-sec{padding:160px 0;background:#fff}
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:stretch}
+.culture-img{position:relative;border-radius:20px;overflow:hidden;min-height:420px;height:100%;background:var(--green-pale)}
+.culture-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 7s ease}
+.culture-img:hover img{transform:scale(1.04)}
+.culture-title{font-size:clamp(28px,3.2vw,44px);font-weight:600;letter-spacing:-.03em;color:var(--charcoal);line-height:1.1;margin-bottom:18px}
+.culture-sub{font-size:17px;color:var(--charcoal);line-height:1.74;max-width:460px;margin-bottom:8px}
+.culture-articles{display:flex;flex-direction:column;border-top:1px solid var(--border);margin-top:28px}
+.culture-article{
+  display:flex;align-items:baseline;gap:16px;
+  padding:22px 2px;border-bottom:1px solid var(--border);
+}
+.culture-article-tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--beige);font-weight:600;flex-shrink:0}
+.culture-article-title{font-size:16px;font-weight:400;color:var(--charcoal);letter-spacing:-.01em;line-height:1.4}
+.culture-cta{margin-top:36px}
+
+/* ═══ SECTION 5 — FOOTER */
+.footer{background:var(--charcoal);padding:80px 0 36px}
+.footer-logo-wrap{position:relative;display:block;width:228px;height:44px;overflow:hidden;margin:0 auto 16px 0;text-align:left}
+.footer-logo{position:absolute;left:-25px;top:-121px;width:276px;height:276px;max-width:none;filter:brightness(0) invert(1);opacity:.75}
+.footer-logo-txt{font-size:30px;font-weight:600;letter-spacing:-.03em;color:rgba(245,242,234,.6);margin-bottom:16px}
+.footer-tagline{font-size:14.5px;color:rgba(245,242,234,.35);line-height:1.72;max-width:240px;margin-bottom:0}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:64px}
+.fcol-title{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,242,234,.4);font-weight:600;margin-bottom:18px}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:11px}
+.flinks a{font-size:14px;color:rgba(245,242,234,.35);transition:color .2s}
+.flinks a:hover{color:rgba(245,242,234,.8)}
+.footer-bot{border-top:1px solid rgba(245,242,234,.07);padding-top:28px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(245,242,234,.22)}
+.fbot-links{display:flex;gap:24px}
+.fbot-links a{color:rgba(245,242,234,.22);transition:color .2s}
+.fbot-links a:hover{color:rgba(245,242,234,.55)}
+
+/* ═══ WA FAB */
+.wa-fab{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;align-items:center;gap:9px;background:#1AB554;color:#fff;padding:14px 20px;border-radius:5px;font-size:14px;font-weight:500;box-shadow:0 4px 24px rgba(26,181,84,.4);transition:all .25s var(--ease)}
+.wa-fab:hover{background:#149647;transform:translateY(-3px);box-shadow:0 8px 32px rgba(26,181,84,.5)}
+
+/* ═══ TOAST */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--charcoal);color:rgba(255,255,255,.9);padding:11px 22px;border-radius:100px;font-size:14px;font-weight:500;opacity:0;transition:all .3s var(--ease);pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══ RESPONSIVE */
+@media(max-width:1100px){
+  .footer-top{grid-template-columns:1fr 1fr 1fr;gap:36px}
+  .pc{flex:0 0 calc(33.333% - 14px)}
+}
+@media(max-width:900px){
+  .nav-inner{grid-template-columns:auto 1fr;padding:0 20px}
+  .nav-burger{display:flex}
+  .nav-wa{padding:9px 14px;font-size:12px}
+  .nav-wa .nav-wa-txt{display:none}
+  .nav-links{
+    display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+    background:var(--ivory);flex-direction:column;gap:0;
+    padding:8px 20px 32px;overflow-y:auto;z-index:150;justify-content:flex-start;
+  }
+  .nav.menu-open .nav-links{display:flex}
+  .nav-links>li{width:100%}
+  .nav-links>li>a{padding:18px 0;border-bottom:1px solid var(--border);justify-content:space-between;width:100%;font-size:14px}
+  .nav-dd{
+    position:static;padding-top:0;opacity:1;visibility:visible;pointer-events:auto;
+    max-height:0;overflow:hidden;transition:max-height .3s var(--ease-out);
+  }
+  .nav-links>li.open .nav-dd{max-height:240px}
+  .nav-dd-card{box-shadow:none;background:transparent;padding:4px 0 10px 12px;transform:none}
+  .nav-dd a{padding:11px 0;color:rgba(40,41,35,.65)}
+  .nav-logo{width:145px;height:28px}
+  .nav-logo img{width:176px;height:176px;left:-16px;top:-77px}
+  .hero-filmstrip{height:auto}
+  .hero-strip{flex:none;height:340px}
+  .hero-caption{padding:26px 20px;align-items:flex-start}
+  .ess-grid{grid-template-columns:1fr;gap:40px}
+  .products-sec{padding:0 0 72px}
+  .pc{flex:0 0 calc(50% - 10px)}
+  .pgrid-nav{width:36px;height:36px}
+  .pgrid-nav.prev{left:-8px}
+  .pgrid-nav.next{right:-8px}
+  .services-grid{grid-template-columns:1fr}
+  .culture-grid{grid-template-columns:1fr;gap:36px}
+  .culture-img{min-height:320px}
+  .footer-logo-wrap{width:197px;height:38px}
+  .footer-logo{width:238px;height:238px;left:-21px;top:-105px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:600px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .nav-logo{width:124px;height:24px}
+  .nav-logo img{width:151px;height:151px;left:-13px;top:-66px}
+  .hero-strip{height:260px}
+  .hero-cap-cta{width:100%;justify-content:center}
+  .pc{flex:0 0 calc(85% - 10px)}
+  .footer-logo-wrap{width:166px;height:32px}
+  .footer-logo{width:201px;height:201px;left:-18px;top:-88px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .footer-bot{flex-direction:column;gap:14px;text-align:center}
+}
 </style>
 </head>
 <body>
 
-<!-- ANNOUNCE -->
-<div class="announce">
-  <strong>Free shipping</strong> on orders above ₹999 &nbsp;·&nbsp;
-  <a href="zoila.html">Discover ZOILA Indoor Plants →</a>
-</div>
-
-<!-- NAV -->
+<!-- ═══ HEADER NAVIGATION -->
 <nav class="nav" id="nav">
-  <div class="wrap">
-    <div class="nav-inner">
-      <!-- BIG LOGO -->
-      <div class="nav-logo">
-        <a href="index.html">
-          <img src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO"
-            onerror="this.outerHTML='<span class=\'nav-logo-txt\'>HORTCO</span>'">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO"
+        onerror="this.outerHTML='<span class=nav-logo-txt>HORTCO</span>'">
+    </a>
+    <ul class="nav-links">
+      <li>
+        <a href="#essentials">Shop
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </a>
-      </div>
-      <div class="nav-links">
-        <a href="#about-sec">About</a>
-        <a href="zoila.html">ZOILA</a>
-        <a href="#harvest">HORTCO Harvest</a>
-        <a href="#fruit-plants">Fruit Plants</a>
-        <a href="#garden-plants">Garden Plants</a>
-        <a href="#journal">Learn</a>
-      </div>
-      <div class="nav-right">
-        <button class="nav-btn" aria-label="Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        </button>
-        <div style="position:relative">
-          <button class="nav-btn" aria-label="Cart" onclick="showToast('Cart is empty')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-          </button>
-          <span class="cart-dot">0</span>
+        <div class="nav-dd">
+          <div class="nav-dd-card">
+            <a href="#essentials">HORTCO Growing Media</a>
+            <a href="zoila.html">ZOILA Indoor Plants</a>
+          </div>
         </div>
-        <div class="ham" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">
-          <span></span><span></span><span></span>
+      </li>
+      <li>
+        <a href="#services">Services
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="nav-dd">
+          <div class="nav-dd-card">
+            <a href="#lead-form">Landscaping</a>
+            <a href="#lead-form">Kitchen Gardens</a>
+            <a href="#lead-form">Indoor Forests</a>
+          </div>
         </div>
-      </div>
+      </li>
+      <li><a href="#journal">Learn</a></li>
+      <li><a href="#about">Our Story</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        <span class="nav-wa-txt">Order Now</span>
+      </a>
+      <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </nav>
 
-<!-- MOBILE MENU -->
-<div class="mm" id="mm">
-  <div class="mm-head">
-    <img src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO"
-      onerror="this.outerHTML='<span class=\'mm-head-txt\'>HORTCO</span>'">
-    <div class="mm-close" onclick="document.getElementById('mm').classList.remove('open')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </div>
-  </div>
-  <div class="mm-links">
-    <a href="#about-sec" onclick="this.closest('.mm').classList.remove('open')">About</a>
-    <a href="zoila.html">ZOILA</a>
-    <a href="#harvest" onclick="this.closest('.mm').classList.remove('open')">HORTCO Harvest</a>
-    <a href="#fruit-plants" onclick="this.closest('.mm').classList.remove('open')">Fruit Plants</a>
-    <a href="#garden-plants" onclick="this.closest('.mm').classList.remove('open')">Garden Plants</a>
-    <a href="#journal" onclick="this.closest('.mm').classList.remove('open')">Learn</a>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 1 — HERO
-═══════════════════════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-left">
-    <!-- BIG LOGO in hero -->
-    <div class="hero-brand">
-      <img src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO"
-        onerror="this.outerHTML='<span class=\'hero-brand-txt\'>HORTCO</span>'">
-    </div>
-    <div class="hero-content">
-      <div class="hero-sup">India's Trusted Growing Partner</div>
-      <h1 class="hero-h">
-        Dependable products,<br>living companions.
-      </h1>
-      <p class="hero-p">
-        And the knowledge to make them thrive. Plants, farm-fresh produce and gardening essentials — grown closer to nature.
-      </p>
-      <div class="hero-actions">
-        <a href="zoila.html" class="btn-hero">
-          Buy a ZOILA Companion
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-        <a href="#categories" class="btn-hero-outline">
-          Explore the Ecosystem
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
+<!-- ═══ SECTION 1 — HERO (Brand Promise) -->
+<section class="hero-filmstrip" id="hero">
+  <div class="hero-strip">
+    <div class="hero-track" id="heroTrack">
+      <div class="hero-panel">
+        <img src="wetransfer_hortco-images_2026-11-28_0631/Money%20plant/Pothos%20main%20image.png" alt="ZOILA Pothos" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="hero-panel">
+        <img src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png" alt="ZOILA Jade Plant" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="hero-panel">
+        <img src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png" alt="ZOILA Snake Plant" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="hero-panel">
+        <img src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="ZOILA Areca Palm" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="hero-panel">
+        <img src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt="ZOILA ZZ Plant" loading="lazy" onerror="this.style.display='none'">
       </div>
     </div>
+    <button class="hero-nav prev" id="heroPrev" aria-label="Previous">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="hero-nav next" id="heroNext" aria-label="Next">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
   </div>
-  <div class="hero-right">
-    <img src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/2.png" alt="ZOILA Indoor Plant"
-      onerror="this.style.display='none'">
-    <div class="hero-float">
-      <div class="hf-img">
-        <img src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png" alt="">
-      </div>
-      <div>
-        <div class="hf-name">ZOILA Jade Plant</div>
-        <div class="hf-sub">Terracotta Self-Watering · ₹399</div>
-      </div>
+  <div class="hero-caption">
+    <div class="hero-cap-left">
+      <span class="hero-cap-eyebrow">HORTCO · Closer to Nature. Naturally.</span>
+      <h1 class="hero-cap-title">India's Trusted Growing Partner.</h1>
+      <p class="hero-cap-text">Dependable products, living companions, and the knowledge to make them thrive.</p>
     </div>
+    <a class="hero-cap-cta" href="#essentials">Explore the Ecosystem</a>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="mi">India's Trusted Growing Partner</span><span class="md">·</span>
-    <span class="mi">ZOILA Indoor Plants</span><span class="md">·</span>
-    <span class="mi">HORTCO Harvest</span><span class="md">·</span>
-    <span class="mi">Fruit Plants</span><span class="md">·</span>
-    <span class="mi">Garden Plants</span><span class="md">·</span>
-    <span class="mi">Closer to Nature. Naturally.</span><span class="md">·</span>
-    <span class="mi">Free Delivery ₹999+</span><span class="md">·</span>
-    <span class="mi">India's Trusted Growing Partner</span><span class="md">·</span>
-    <span class="mi">ZOILA Indoor Plants</span><span class="md">·</span>
-    <span class="mi">HORTCO Harvest</span><span class="md">·</span>
-    <span class="mi">Fruit Plants</span><span class="md">·</span>
-    <span class="mi">Garden Plants</span><span class="md">·</span>
-    <span class="mi">Closer to Nature. Naturally.</span><span class="md">·</span>
-    <span class="mi">Free Delivery ₹999+</span><span class="md">·</span>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 2 — SHOP BY COLLECTION
-═══════════════════════════════════════════════════════════ -->
-<section class="categories" id="categories">
+<!-- ═══ SECTION 2 — PRODUCTS (Cultivate Your Space) -->
+<section class="essentials-sec" id="essentials">
   <div class="wrap">
-    <div class="sec-head fade">
-      <div>
-        <span class="sec-label">Shop by Collection</span>
-        <h2 class="sec-h">Everything starts here.</h2>
-      </div>
+    <div class="ess-header fade">
+      <span class="sec-label">Products</span>
+      <h2 class="sec-title">The Essentials for Good Growth.</h2>
     </div>
-    <div class="cat-grid">
-      <a class="cat-card fade fd1" href="zoila.html">
-        <div class="cat-bg zoila"></div>
-        <img class="cat-img" src="wetransfer_hortco-images_2026-11-28_0631/Money%20plant/Pothos%20main%20image.png" alt="ZOILA Indoor Plants" onerror="this.style.display='none'">
-        <div class="cat-overlay"></div>
-        <div class="cat-info">
-          <div class="cat-label">Indoor Plants</div>
-          <div class="cat-name">ZOILA<br>Indoor Plants</div>
-          <div class="cat-arr">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </div>
-        </div>
-      </a>
-      <a class="cat-card fade fd2" href="#garden-plants">
-        <div class="cat-bg outdoor"></div>
-        <img class="cat-img" src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png" alt="Garden Plants" onerror="this.style.display='none'">
-        <div class="cat-overlay"></div>
-        <div class="cat-info">
-          <div class="cat-label">Outdoor</div>
-          <div class="cat-name">Outdoor &amp;<br>Garden Plants</div>
-          <div class="cat-arr">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </div>
-        </div>
-      </a>
-      <a class="cat-card fade fd3" href="#fruit-plants">
-        <div class="cat-bg fruit"></div>
-        <img class="cat-img" src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="Fruit Plants" onerror="this.style.display='none'">
-        <div class="cat-overlay"></div>
-        <div class="cat-info">
-          <div class="cat-label">Grow Your Own</div>
-          <div class="cat-name">Fruit<br>Plants</div>
-          <div class="cat-arr">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </div>
-        </div>
-      </a>
-      <a class="cat-card fade fd4" href="#harvest">
-        <div class="cat-bg harvest"></div>
-        <img class="cat-img" src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt="HORTCO Harvest" onerror="this.style.display='none'">
-        <div class="cat-overlay"></div>
-        <div class="cat-info">
-          <div class="cat-label">Farm Fresh</div>
-          <div class="cat-name">HORTCO<br>Harvest</div>
-          <div class="cat-arr">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </div>
-        </div>
-      </a>
-      <a class="cat-card fade fd5" href="#services">
-        <div class="cat-bg garden"></div>
-        <img class="cat-img" src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png" alt="Gardening Essentials" onerror="this.style.display='none'">
-        <div class="cat-overlay"></div>
-        <div class="cat-info">
-          <div class="cat-label">Essentials</div>
-          <div class="cat-name">Gardening<br>Essentials</div>
-          <div class="cat-arr">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 3 — DISCOVER ZOILA
-═══════════════════════════════════════════════════════════ -->
-<section class="zoila-sec" id="zoila-products">
-  <div class="wrap">
-    <div class="sec-head fade">
-      <div>
-        <span class="sec-label">Discover ZOILA</span>
-        <!-- ZOILA Logo -->
-        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;margin-top:8px">
-          <img src="wetransfer_hortco-images_2026-11-28_0631/Zoila%20logo_Space%20grey_Final.png" alt="ZOILA"
-            style="height:44px;width:auto" onerror="this.outerHTML='<span style=\'font-size:32px;font-weight:700;letter-spacing:-.025em;color:var(--charcoal)\'>ZOILA</span>'">
-        </div>
-        <p style="font-size:16px;color:var(--text2);max-width:520px;line-height:1.75">Design-led indoor greenery curated for modern spaces. A thoughtfully selected collection of resilient, beautiful plants — each in a designer pot, ready for your home.</p>
-      </div>
-      <a href="zoila.html" class="sec-link" style="flex-shrink:0">
-        Explore All ZOILA Plants
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-    </div>
-    <div class="prod-strip" id="productGrid"></div>
-    <div style="margin-top:40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <a href="zoila.html" style="display:inline-flex;align-items:center;gap:9px;padding:15px 28px;background:var(--green);color:var(--ivory);border-radius:4px;font-size:15px;font-weight:700;transition:all .2s">
-        Shop ZOILA Collection
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <a href="#" class="btn-wa" onclick="showToast('WhatsApp ordering coming soon!');return false">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 2a9.5 9.5 0 100 19 9.5 9.5 0 000-19zm0 17.5a8 8 0 110-16 8 8 0 010 16z"/></svg>
-        Buy Through WhatsApp
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 4 — EDITORIAL: GROWING MEDIA + ZOILA
-═══════════════════════════════════════════════════════════ -->
-<section class="editorial">
-  <div class="wrap" style="padding:0;max-width:100%">
-    <div class="ed-grid">
+    <div class="ess-grid">
       <!-- Left: HORTCO Growing Media -->
-      <div class="ed-panel left">
-        <img class="ed-panel-img" src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt=""
-          onerror="this.style.display='none'">
-        <div class="ed-label">HORTCO Growing Media · The Essentials for Good Growth</div>
-        <h2 class="ed-h">The Foundation.</h2>
-        <p class="ed-p">Premium, 100% natural, washed growing media with exceptionally low EC. Delivered decompressed and ready to use straight out of the bag, providing your roots with the perfect salt-free, aerated environment.</p>
-        <a href="#" class="ed-cta" onclick="showToast('Coming soon on Amazon! 🌱');return false">
-          Shop Growing Media
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      <div class="ess-col fade fd1">
+        <div class="ess-img" style="background:#F3EDE0">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/HORTCO-Cocopeat-5kg.png"
+            alt="HORTCO Cocopeat 5kg" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="ess-img-fallback" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5-3h13L20 7M4 7h16M4 7l1 13a1 1 0 001 1h12a1 1 0 001-1l1-13"/><path d="M9 11h6M9 15h6"/></svg>
+            <span>HORTCO Cocopeat · 5kg</span>
+          </div>
+        </div>
+        <span class="ess-eyebrow">HORTCO Growing Media</span>
+        <h3 class="ess-title">The Foundation.</h3>
+        <p class="ess-text">Premium, 100% natural, washed growing media with exceptionally low EC. Delivered decompressed and ready to use straight out of the bag, providing your roots with the perfect salt-free, aerated environment.</p>
+        <a class="btn-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20HORTCO%20Cocopeat%20(5kg).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          Order on WhatsApp
         </a>
       </div>
       <!-- Right: ZOILA Indoor Plants -->
-      <div class="ed-panel right">
-        <img class="ed-panel-img" src="wetransfer_hortco-images_2026-11-28_0631/Money%20plant/3.png" alt=""
-          onerror="this.style.display='none'">
-        <div class="ed-label" style="color:rgba(245,242,234,.35)">ZOILA Indoor Plants · A Living Companion</div>
-        <h2 class="ed-h">A Living Companion.</h2>
-        <p class="ed-p">Design-led indoor greenery curated for modern spaces. A thoughtfully selected collection of seven resilient, beautiful plants designed to elevate your home or workspace.</p>
-        <a href="zoila.html" class="ed-cta">
-          Discover ZOILA
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      <div class="ess-col fade fd2">
+        <div class="ess-img">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png"
+            alt="ZOILA Indoor Plant on desk" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <span class="ess-eyebrow">ZOILA Indoor Plants</span>
+        <h3 class="ess-title">A Living Companion.</h3>
+        <p class="ess-text">Design-led indoor greenery curated for modern spaces. Bring nature indoors with a thoughtfully selected collection of seven resilient, beautiful plants designed to elevate your home or workspace.</p>
+        <a class="btn-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20explore%20the%20ZOILA%20indoor%20plant%20collection.%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          Order on WhatsApp
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 5 — HORTCO HARVEST
-═══════════════════════════════════════════════════════════ -->
-<section class="harvest" id="harvest">
-  <div class="harvest-bg"></div>
-  <img class="harvest-img" src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/2.png" alt=""
-    onerror="this.style.display='none'">
-  <div class="harvest-grad"></div>
-  <div class="harvest-content">
-    <div class="wrap">
-      <div class="harvest-inner fade">
-        <span class="sec-label">HORTCO Harvest · Farm Fresh</span>
-        <h2 class="sec-h" style="color:var(--ivory)">Fresh from the Farm.</h2>
-        <p class="sec-p" style="color:rgba(245,242,234,.48);margin-bottom:40px">Bring home fresh fruits and vegetables sourced directly from farmers. Carefully selected, whole, washed and cleaned, bringing farm freshness closer to your everyday kitchen.</p>
-        <div class="harvest-btns">
-          <a href="#" class="btn-light" onclick="showToast('HORTCO Harvest coming soon!');return false">
-            Explore HORTCO Harvest
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a href="#" class="btn-outline-dark" onclick="showToast('Coming soon!');return false">Shop Vegetables</a>
-          <a href="#" class="btn-outline-dark" onclick="showToast('Coming soon!');return false">Shop Fruits</a>
+<!-- ═══ ALL PRODUCTS -->
+<section class="products-sec" id="products">
+  <div class="wrap">
+    <div class="sec-row fade">
+      <div>
+        <span class="sec-label">Shop ZOILA</span>
+        <h2 class="sec-title">All Products</h2>
+      </div>
+    </div>
+    <div class="pgrid-wrap">
+    <div class="pgrid">
+    <div class="pgrid-track" id="pgridTrack">
+      <div class="pc fade fd1">
+        <a class="pc-img" href="products/zoila-golden-pothos-terracotta-pot.html">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Money%20plant/Pothos%20main%20image.png" alt="Pothos" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="pc-body">
+          <div class="pc-name">Pothos</div>
+          <div class="pc-variety">Golden Pothos</div>
+          <div class="pc-row">
+            <span class="pc-price">₹799</span>
+            <div class="pc-actions">
+              <a class="pc-view" href="products/zoila-golden-pothos-terracotta-pot.html">Details</a>
+              <a class="pc-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Pothos%20(%E2%82%B9799).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+                <svg width="13" height="13" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                Buy
+              </a>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="pc fade fd2">
+        <a class="pc-img" href="products/zoila-jade-plant-terracotta-pot.html">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png" alt="Jade Plant" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="pc-body">
+          <div class="pc-name">Jade Plant</div>
+          <div class="pc-variety">Crassula ovata</div>
+          <div class="pc-row">
+            <span class="pc-price">₹899</span>
+            <div class="pc-actions">
+              <a class="pc-view" href="products/zoila-jade-plant-terracotta-pot.html">Details</a>
+              <a class="pc-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Jade%20Plant%20(%E2%82%B9899).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+                <svg width="13" height="13" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                Buy
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pc fade fd3">
+        <a class="pc-img" href="products/zoila-snake-plant-designer-pot.html">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png" alt="Snake Plant" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="pc-body">
+          <div class="pc-name">Snake Plant</div>
+          <div class="pc-variety">Sansevieria trifasciata</div>
+          <div class="pc-row">
+            <span class="pc-price">₹749</span>
+            <div class="pc-actions">
+              <a class="pc-view" href="products/zoila-snake-plant-designer-pot.html">Details</a>
+              <a class="pc-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Snake%20Plant%20(%E2%82%B9749).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+                <svg width="13" height="13" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                Buy
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pc fade fd4">
+        <a class="pc-img" href="products/zoila-parlour-palm-charcoal-pot.html">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="Areca Palm" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="pc-body">
+          <div class="pc-name">Areca Palm</div>
+          <div class="pc-variety">Dypsis lutescens</div>
+          <div class="pc-row">
+            <span class="pc-price">₹1,099</span>
+            <div class="pc-actions">
+              <a class="pc-view" href="products/zoila-parlour-palm-charcoal-pot.html">Details</a>
+              <a class="pc-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Areca%20Palm%20(%E2%82%B91099).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+                <svg width="13" height="13" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                Buy
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pc fade fd5">
+        <a class="pc-img" href="products/zoila-zz-plant-cream-terracotta-pot.html">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt="ZZ Plant" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="pc-body">
+          <div class="pc-name">ZZ Plant</div>
+          <div class="pc-variety">Zamioculcas zamiifolia</div>
+          <div class="pc-row">
+            <span class="pc-price">₹949</span>
+            <div class="pc-actions">
+              <a class="pc-view" href="products/zoila-zz-plant-cream-terracotta-pot.html">Details</a>
+              <a class="pc-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20ZZ%20Plant%20(%E2%82%B9949).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+                <svg width="13" height="13" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                Buy
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <button class="pgrid-nav prev" id="pgridPrev" aria-label="Previous products" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="pgrid-nav next" id="pgridNext" aria-label="Next products">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 6 — FRUIT PLANTS & GARDEN PLANTS
-═══════════════════════════════════════════════════════════ -->
-<div class="twin-panels">
-  <div class="twin-p" id="fruit-plants">
-    <img class="twin-p-bg" src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt=""
-      onerror="this.style.display='none'">
-    <span class="sec-label">Section 04 · Fruit Plants</span>
-    <h2 class="sec-h">Grow Your Own Goodness.</h2>
-    <p class="sec-p">Make room for something rewarding. Discover fruit plants that bring greenery to your garden and the joy of growing your own fruits at home.</p>
-    <a href="#" class="twin-cta" onclick="showToast('Fruit Plants coming soon! 🌿');return false">
-      Explore Fruit Plants
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-  </div>
-  <div class="twin-p" id="garden-plants">
-    <img class="twin-p-bg" src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/2.png" alt=""
-      onerror="this.style.display='none'">
-    <span class="sec-label">Section 05 · Garden Plants</span>
-    <h2 class="sec-h">Bring Your Garden to Life.</h2>
-    <p class="sec-p">Discover plants that add colour, character and natural beauty to your surroundings. Find the right greens to transform your outdoor spaces into beautiful living gardens.</p>
-    <a href="#" class="twin-cta" onclick="showToast('Garden Plants coming soon! 🌱');return false">
-      Explore Garden Plants
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 7 — SERVICES (3-col)
-═══════════════════════════════════════════════════════════ -->
-<section class="services" id="services">
+<!-- ═══ SECTION 3 — SERVICES (Transform Your Environment) -->
+<section class="services-sec" id="services">
   <div class="wrap">
-    <div class="sec-head fade">
+    <div class="sec-row fade">
       <div>
-        <span class="sec-label">Transform Your Environment</span>
-        <h2 class="sec-h">Bring Your Spaces to Life.</h2>
+        <span class="sec-label">Services</span>
+        <h2 class="sec-title">Bring Your Spaces to Life.</h2>
       </div>
-      <p style="font-size:16px;color:var(--text2);max-width:360px;text-align:right">Expert design, execution, and care for every scale of growing.</p>
     </div>
-    <div class="svc-grid">
+    <p class="fade" style="font-size:17px;color:var(--charcoal);line-height:1.7;max-width:520px;margin-bottom:52px;margin-top:-28px">Expert design, execution, and care for every scale of growing.</p>
+    <div class="services-grid">
       <div class="svc-card fade fd1">
-        <div class="svc-bg-fallback c1"></div>
-        <img class="svc-bg" src="wetransfer_hortco-images_2026-11-28_0631/Money%20plant/3.png" alt=""
-          onerror="this.style.display='none'">
-        <div class="svc-overlay"></div>
-        <div class="svc-info">
-          <div class="svc-label">Indoor</div>
-          <div class="svc-name">Indoor Plant Forests</div>
-          <div class="svc-desc">Elevate your interiors with our signature TableForest and room sanctuary designs. We curate, layer, and install living greenery to create calming, natural ecosystems right inside your home.</div>
-          <span class="svc-link" onclick="showToast('Design Your Sanctuary — enquiry form coming soon')">
-            Design Your Sanctuary
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </span>
+        <div class="svc-img">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image%202.png" alt="Indoor Plant Forests" loading="lazy" onerror="this.style.display='none'">
         </div>
+        <div class="svc-title">Indoor Plant Forests</div>
+        <p class="svc-text">Elevate your interiors with our signature TableForest and room sanctuary designs. We curate, layer, and install living greenery to create calming, natural ecosystems right inside your home.</p>
+        <a class="svc-link" href="#lead-form">Design Your Sanctuary →</a>
       </div>
       <div class="svc-card fade fd2">
-        <div class="svc-bg-fallback c2"></div>
-        <img class="svc-bg" src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/4.png" alt=""
-          onerror="this.style.display='none'">
-        <div class="svc-overlay"></div>
-        <div class="svc-info">
-          <div class="svc-label">Terrace &amp; Balcony</div>
-          <div class="svc-name">Kitchen Gardens</div>
-          <div class="svc-desc">Reconnect with your food. From compact balcony herb planters to comprehensive terrace setups, we provide the design, materials, and guidance to help you cultivate edibles at home.</div>
-          <span class="svc-link" onclick="showToast('Start Growing Edibles — enquiry form coming soon')">
-            Start Growing Edibles
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </span>
+        <div class="svc-img">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Money%20plant/Pothos%20main%20image.png" alt="Kitchen Gardens" loading="lazy" onerror="this.style.display='none'">
         </div>
+        <div class="svc-title">Kitchen Gardens</div>
+        <p class="svc-text">Reconnect with your food. From compact balcony herb planters to comprehensive terrace setups, we provide the design, materials, and guidance to help you cultivate edibles at home.</p>
+        <a class="svc-link" href="#lead-form">Start Growing Edibles →</a>
       </div>
       <div class="svc-card fade fd3">
-        <div class="svc-bg-fallback c3"></div>
-        <img class="svc-bg" src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/5.png" alt=""
-          onerror="this.style.display='none'">
-        <div class="svc-overlay"></div>
-        <div class="svc-info">
-          <div class="svc-label">Residential &amp; Commercial</div>
-          <div class="svc-name">Garden Landscaping</div>
-          <div class="svc-desc">Comprehensive design and development for outdoor spaces. We bring structure, expert plant curation, and lasting horticultural care to residential and commercial landscapes.</div>
-          <span class="svc-link" onclick="showToast('Request a Consultation — coming soon')">
-            Request a Consultation
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </span>
+        <div class="svc-img">
+          <img src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="Garden Landscaping" loading="lazy" onerror="this.style.display='none'">
         </div>
+        <div class="svc-title">Garden Landscaping</div>
+        <p class="svc-text">Comprehensive design and development for outdoor spaces. We bring structure, expert plant curation, and lasting horticultural care to residential and commercial landscapes.</p>
+        <a class="svc-link" href="#lead-form">Request a Consultation →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 8 — WHY HORTCO
-═══════════════════════════════════════════════════════════ -->
-<section class="why">
+<!-- ═══ SECTION 4 — THE CULTURE (Learn to Grow) -->
+<section class="culture-sec" id="journal">
   <div class="wrap">
-    <div class="sec-head fade">
-      <div>
-        <span class="sec-label">Why HORTCO?</span>
-        <h2 class="sec-h">Our promise to you.</h2>
+    <div class="culture-grid">
+      <div class="culture-img fade">
+        <img src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png" alt="Inspecting a leaf" loading="lazy" onerror="this.style.display='none'">
       </div>
-    </div>
-    <div class="why-grid">
-      <div class="fade fd1">
-        <div class="why-num">01</div>
-        <div class="why-title">Thoughtfully Curated Products</div>
-        <div class="why-desc">Every product — from ZOILA indoor plants to HORTCO growing media — is selected and quality-checked before it reaches you. We curate so you don't have to compromise.</div>
-      </div>
-      <div class="fade fd2">
-        <div class="why-num">02</div>
-        <div class="why-title">Quality-Focused Growing Essentials</div>
-        <div class="why-desc">Premium, natural growing media with low EC. Washed, aerated and ready to use. Everything starts with healthy roots — and we take that seriously.</div>
-      </div>
-      <div class="fade fd3">
-        <div class="why-num">03</div>
-        <div class="why-title">Fresh Produce from Farmers Directly</div>
-        <div class="why-desc">HORTCO Harvest brings farm-fresh vegetables and fruits directly from the source. Whole, washed and cleaned, without the layers of a traditional supply chain.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 9 — JOURNAL / PLANT SCHOOL
-═══════════════════════════════════════════════════════════ -->
-<section class="journal" id="journal">
-  <div class="wrap">
-    <div class="sec-head fade">
-      <div>
-        <span class="sec-label">Section 08 · Journal &amp; Plant School</span>
-        <h2 class="sec-h">The HORTCO Growing Culture.</h2>
-        <p style="font-size:16px;color:var(--text2);margin-top:12px;max-width:500px">We don't just grow plants. We grow confident gardeners. Explore our guides, troubleshoot with the Plant Clinic, and join a community that learns together.</p>
-      </div>
-      <a href="#" class="sec-link" style="flex-shrink:0" onclick="showToast('Plant School coming soon!');return false">
-        Enter Plant School
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-    </div>
-    <div class="journal-grid">
-      <div class="article fade fd1">
-        <div class="art-img" style="aspect-ratio:16/9;overflow:hidden;background:var(--ivory-dd)">
-          <img class="art-img-inner" src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/5.png" alt="Soil Science"
-            style="width:100%;height:100%;object-fit:cover;object-position:top"
-            onerror="this.parentElement.style.background='linear-gradient(135deg,#2A3E2D,#3A5E40)'">
+      <div class="culture-body fade fd1">
+        <span class="sec-label">The Culture</span>
+        <h2 class="culture-title">The HORTCO Growing Culture.</h2>
+        <p class="culture-sub">We don't just grow plants. We grow confident gardeners. Explore our guides, troubleshoot with the Plant Clinic, and join a community that learns together.</p>
+        <div class="culture-articles">
+          <div class="culture-article">
+            <span class="culture-article-tag">Soil Science</span>
+            <span class="culture-article-title">The Science of Soil: Why Washed, Low-EC Coir Matters for Delicate Roots.</span>
+          </div>
+          <div class="culture-article">
+            <span class="culture-article-tag">Nature Notes</span>
+            <span class="culture-article-title">Finding the Right Light for Your Indoor Companions.</span>
+          </div>
+          <div class="culture-article">
+            <span class="culture-article-tag">Plant Clinic</span>
+            <span class="culture-article-title">Managing Mealybugs and Caterpillars Without Harsh Chemicals.</span>
+          </div>
         </div>
-        <div class="art-body">
-          <div class="art-tag">Soil Science</div>
-          <div class="art-title">The Science of Soil: Why Washed, Low-EC Coir Matters for Delicate Roots</div>
-          <div class="art-excerpt">Understanding what your growing media is made of — and what it isn't — is the foundation of healthy plant growth. Here's why electrical conductivity matters.</div>
-          <span class="art-link">Read Article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </div>
-      </div>
-      <div class="article fade fd2">
-        <div class="art-img" style="aspect-ratio:4/3;overflow:hidden;background:var(--ivory-dd)">
-          <img class="art-img-inner" src="wetransfer_hortco-images_2026-11-28_0631/Jade-image/3.png" alt="Light Guide"
-            style="width:100%;height:100%;object-fit:cover;object-position:top"
-            onerror="this.parentElement.style.background='linear-gradient(135deg,#B5A17D,#8C7A5A)'">
-        </div>
-        <div class="art-body">
-          <div class="art-tag">Nature Notes</div>
-          <div class="art-title">Nature Notes: Finding the Right Light for Your Indoor Companions</div>
-          <div class="art-excerpt">Not all windows are equal. Learn how to read your space and place your plants where they'll genuinely thrive.</div>
-          <span class="art-link">Read Article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </div>
-      </div>
-      <div class="article fade fd3">
-        <div class="art-img" style="aspect-ratio:4/3;overflow:hidden;background:var(--ivory-dd)">
-          <img class="art-img-inner" src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/4.png" alt="Plant Clinic"
-            style="width:100%;height:100%;object-fit:cover;object-position:top"
-            onerror="this.parentElement.style.background='linear-gradient(135deg,#282923,#4A4A3D)'">
-        </div>
-        <div class="art-body">
-          <div class="art-tag">Plant Clinic</div>
-          <div class="art-title">Plant Clinic: Managing Mealybugs and Caterpillars Without Harsh Chemicals</div>
-          <div class="art-excerpt">Common pests, natural solutions. A practical guide for indoor plant parents who prefer a gentler approach.</div>
-          <span class="art-link">Read Article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </div>
+        <a class="btn-dark culture-cta" href="#">Enter Plant School →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     SECTION 9 — ABOUT HORTCO
-═══════════════════════════════════════════════════════════ -->
-<section class="about-strip" id="about-sec">
-  <div class="wrap">
-    <div class="about-inner">
-      <div class="fade">
-        <span class="sec-label" style="color:var(--beige)">About HORTCO</span>
-        <h2 class="sec-h" style="color:var(--ivory);margin-bottom:20px">Closer to Nature.<br>Naturally.</h2>
-        <p class="sec-p" style="color:rgba(245,242,234,.4);margin-bottom:40px">HORTCO is a premium Indian nature and lifestyle brand — bringing together curated indoor plants, farm-fresh produce, growing media and gardening essentials. A destination for people who value quality, simplicity and a genuine connection to the natural world.</p>
-        <div class="about-stats">
-          <div><div class="about-n">3</div><div class="about-l">Product Categories</div></div>
-          <div><div class="about-n">D2C</div><div class="about-l">Direct to Consumer</div></div>
-          <div><div class="about-n">India</div><div class="about-l">Grown &amp; Delivered</div></div>
-        </div>
-      </div>
-      <div class="about-imgs fade fd1">
-        <div class="ab-img">
-          <img src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/4.png" alt=""
-            onerror="this.parentElement.style.background='rgba(255,255,255,.05)'">
-        </div>
-        <div class="ab-img">
-          <img src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/4.png" alt=""
-            onerror="this.parentElement.style.background='rgba(255,255,255,.05)'">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NEWSLETTER -->
-<section class="newsletter">
-  <div class="wrap">
-    <div class="nl-inner">
-      <div class="fade">
-        <span class="sec-label">Stay in Touch</span>
-        <h2 class="sec-h" style="color:var(--ivory)">Get plant tips &amp; new arrivals.</h2>
-        <p style="font-size:16px;color:rgba(245,242,234,.4);margin-top:12px;line-height:1.65">Seasonal plant care advice, new product drops and exclusive HORTCO offers — straight to your inbox.</p>
-      </div>
-      <div class="fade fd1">
-        <form class="nl-form" onsubmit="handleNL(event)">
-          <input class="nl-input" type="email" placeholder="Your email address" required autocomplete="email">
-          <button class="nl-btn" type="submit">Subscribe</button>
-        </form>
-        <p style="font-size:12px;color:rgba(245,242,234,.2);margin-top:12px">No spam. Unsubscribe any time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ══════════════════════════════════════════════════════════════ -->
-<footer class="footer">
+<!-- ═══ SECTION 5 — MINIMALIST FOOTER -->
+<footer class="footer" id="about">
   <div class="wrap">
     <div class="footer-top">
-      <div class="footer-brand">
-        <img src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO"
-          onerror="this.outerHTML='<div class=\'footer-brand-txt\'>HORTCO</div>'">
-        <div class="footer-tagline">Growing Better Together.</div>
-        <p>India's trusted growing partner. Dependable products, living companions, and the knowledge to make them thrive. hortco.in</p>
+      <div>
+        <div class="footer-logo-wrap">
+          <img class="footer-logo"
+            src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png"
+            alt="HORTCO" onerror="this.outerHTML='<div class=footer-logo-txt>HORTCO</div>'">
+        </div>
+        <p class="footer-tagline" style="max-width:none;white-space:nowrap">HORTCO — Growing Better Together.</p>
+        <p class="footer-tagline" style="margin-top:16px">
+          Order on WhatsApp<br>
+          <a href="https://wa.me/919876543210" target="_blank" style="color:rgba(245,242,234,.5)">+91 98765 43210</a>
+        </p>
       </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
+      <div>
+        <div class="fcol-title">Explore</div>
+        <ul class="flinks">
+          <li><a href="#" target="_blank" rel="noopener">Shop Amazon Storefront</a></li>
           <li><a href="zoila.html">ZOILA Collection</a></li>
-          <li><a href="#harvest">HORTCO Harvest</a></li>
-          <li><a href="#fruit-plants">Fruit Plants</a></li>
-          <li><a href="#garden-plants">Garden Plants</a></li>
           <li><a href="#journal">Plant School</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#services">Landscaping</a></li>
-          <li><a href="#services">Kitchen Gardens</a></li>
-          <li><a href="#services">Indoor Forests</a></li>
-          <li><a href="#about-sec">Our Story</a></li>
+      <div>
+        <div class="fcol-title">Services</div>
+        <ul class="flinks">
+          <li><a href="#lead-form">Landscaping</a></li>
+          <li><a href="#lead-form">Kitchen Gardens</a></li>
+          <li><a href="#lead-form">Indoor Forests</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
+      <div>
+        <div class="fcol-title">Support</div>
+        <ul class="flinks">
           <li><a href="#">Contact Us</a></li>
           <li><a href="#">FAQ</a></li>
-          <li><a href="#">Shipping Info</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-title">Legal</div>
+        <ul class="flinks">
           <li><a href="#">Privacy Policy</a></li>
           <li><a href="#">Terms of Service</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 HORTCO. All rights reserved. hortco.in</div>
-      <div class="footer-socials">
-        <a href="#">Instagram</a>
-        <a href="#">Pinterest</a>
-        <a href="#">WhatsApp</a>
+    <div class="footer-bot">
+      <span>© 2026 HORTCO. All rights reserved.</span>
+      <div class="fbot-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
       </div>
     </div>
   </div>
 </footer>
 
-<!-- FLOATING WHATSAPP -->
-<a class="wa-fab" href="#" onclick="showToast('WhatsApp ordering coming soon!');return false" aria-label="Buy on WhatsApp">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 2a9.5 9.5 0 100 19 9.5 9.5 0 000-19zm0 17.5a8 8 0 110-16 8 8 0 010 16z"/></svg>
+<!-- ═══ FLOATING WA -->
+<a class="wa-fab" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
   Order on WhatsApp
 </a>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-/* ═══ FADE-IN — must be defined FIRST ═══════════════════════════════════ */
+/* ═══ FADE */
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08});
 document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
 
-/* ═══ NAV SCROLL ════════════════════════════════════════════════════════ */
-window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>80),{passive:true});
+/* ═══ NAV SHADOW ON SCROLL */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>8);
+},{passive:true});
 
-/* ═══ PRODUCT DATA ═══════════════════════════════════════════════════════ */
-const B='wetransfer_hortco-images_2026-11-28_0631/';
-const PRODUCTS=[
-  {id:'pothos',name:'Golden Pothos',botanicalName:'Epipremnum aureum',price:379,potColor:'Terracotta',
-   mainImage:B+'Money%20plant/Pothos%20main%20image.png'},
-  {id:'jade',name:'Jade Plant',botanicalName:'Crassula ovata',price:399,potColor:'Terracotta',
-   mainImage:B+'Jade-image/Zoila_Jade%20main%20image.png'},
-  {id:'snake',name:'Snake Plant',botanicalName:'Dracaena trifasciata',price:439,potColor:'Sand',
-   mainImage:B+'Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png'},
-  {id:'palm',name:'Parlour Palm',botanicalName:'Chamaedorea elegans',price:489,potColor:'Charcoal',
-   mainImage:B+'Palm%20plant-images/Palm-Charcoal-main%20image.png'},
-  {id:'zz',name:'ZZ Plant',botanicalName:'Zamioculcas zamiifolia',price:549,potColor:'Cream',
-   mainImage:B+'ZZ-images/ZZ-main%20image.png'},
-];
+/* ═══ MOBILE MENU */
+const navBurger=document.getElementById('navBurger');
+if(navBurger){
+  navBurger.addEventListener('click',()=>nav.classList.toggle('menu-open'));
+}
+document.querySelectorAll('.nav-links > li').forEach(li=>{
+  const topLink=li.querySelector(':scope > a');
+  const dd=li.querySelector('.nav-dd');
+  if(dd){
+    topLink.addEventListener('click',e=>{
+      if(window.matchMedia('(max-width:900px)').matches){
+        e.preventDefault();
+        li.classList.toggle('open');
+      }
+    });
+    dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('menu-open')));
+  }else{
+    topLink.addEventListener('click',()=>nav.classList.remove('menu-open'));
+  }
+});
 
-(function(){
-  const grid=document.getElementById('productGrid');
-  grid.innerHTML=PRODUCTS.map((p,i)=>`
-    <a class="prod-card fade fd${i+1}" href="product.html#${p.id}">
-      <div class="prod-img">
-        <img src="${p.mainImage}" alt="${p.name}" loading="${i<3?'eager':'lazy'}"
-          onerror="this.parentElement.style.background='var(--ivory-d)';this.style.display='none'">
-        <span class="prod-badge">ZOILA</span>
-      </div>
-      <div class="prod-info">
-        <div class="prod-bot">${p.botanicalName}</div>
-        <div class="prod-name">${p.name}</div>
-        <div class="prod-pot">${p.potColor} Pot</div>
-        <div class="prod-foot">
-          <div class="prod-price">&#8377;${p.price}</div>
-          <span class="prod-arr">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </span>
-        </div>
-      </div>
-    </a>
-  `).join('');
-  document.querySelectorAll('#productGrid .fade').forEach(el=>obs.observe(el));
-})();
-
-/* ═══ TOAST ══════════════════════════════════════════════════════════════ */
-let toastT;
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000);
+/* ═══ SWIPE HELPER (mobile touch support for sliders) */
+function addSwipe(el,onLeft,onRight){
+  let startX=0,startY=0,dragging=false;
+  el.addEventListener('touchstart',e=>{
+    startX=e.touches[0].clientX;startY=e.touches[0].clientY;dragging=true;
+  },{passive:true});
+  el.addEventListener('touchend',e=>{
+    if(!dragging)return;
+    dragging=false;
+    const dx=e.changedTouches[0].clientX-startX;
+    const dy=e.changedTouches[0].clientY-startY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){
+      if(dx<0)onLeft();else onRight();
+    }
+  },{passive:true});
 }
 
-/* ═══ NEWSLETTER ══════════════════════════════════════════════════════════ */
-function handleNL(e){
-  e.preventDefault();
-  e.target.querySelector('input').value='';
-  showToast('Subscribed! Welcome to HORTCO 🌿');
+/* ═══ HERO — click arrows / swipe to slide (4 visible, no autoplay) */
+const heroTrack=document.getElementById('heroTrack');
+if(heroTrack){
+  const heroPanels=heroTrack.children.length;
+  const heroVisible=4;
+  const heroMaxIdx=Math.max(heroPanels-heroVisible,0);
+  let heroIdx=0;
+  function updateHero(){heroTrack.style.transform=`translateX(-${heroIdx*(100/heroVisible)}%)`}
+  function heroNext(){heroIdx=heroIdx>=heroMaxIdx?0:heroIdx+1;updateHero()}
+  function heroPrev(){heroIdx=heroIdx<=0?heroMaxIdx:heroIdx-1;updateHero()}
+  document.getElementById('heroPrev').addEventListener('click',heroPrev);
+  document.getElementById('heroNext').addEventListener('click',heroNext);
+  addSwipe(heroTrack,heroNext,heroPrev);
 }
+
+/* ═══ ALL PRODUCTS — click arrows to slide */
+const pgridTrack=document.getElementById('pgridTrack');
+if(pgridTrack){
+  const pgridPrev=document.getElementById('pgridPrev');
+  const pgridNext=document.getElementById('pgridNext');
+  const pgridCards=pgridTrack.children.length;
+  const pgridGap=20;
+  let pgridIdx=0;
+  function updatePgrid(){
+    const step=pgridTrack.children[0].getBoundingClientRect().width+pgridGap;
+    const containerWidth=pgridTrack.parentElement.getBoundingClientRect().width;
+    const visible=Math.max(1,Math.round((containerWidth+pgridGap)/step));
+    const maxIdx=Math.max(pgridCards-visible,0);
+    if(pgridIdx>maxIdx)pgridIdx=maxIdx;
+    pgridTrack.style.transform=`translateX(-${pgridIdx*step}px)`;
+    pgridPrev.disabled=pgridIdx<=0;
+    pgridNext.disabled=pgridIdx>=maxIdx;
+    pgridTrack.dataset.maxIdx=maxIdx;
+  }
+  function pgridPrevStep(){if(pgridIdx>0){pgridIdx--;updatePgrid()}}
+  function pgridNextStep(){
+    const maxIdx=+pgridTrack.dataset.maxIdx||0;
+    if(pgridIdx<maxIdx){pgridIdx++;updatePgrid()}
+  }
+  pgridPrev.addEventListener('click',pgridPrevStep);
+  pgridNext.addEventListener('click',pgridNextStep);
+  addSwipe(pgridTrack,pgridNextStep,pgridPrevStep);
+  window.addEventListener('resize',updatePgrid);
+  updatePgrid();
+}
+
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
 </script>
 </body>
 </html>
