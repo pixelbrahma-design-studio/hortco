@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redirecting… | ZOILA by HORTCO</title>
+<meta name="robots" content="noindex">
+<style>
+body{font-family:system-ui,sans-serif;background:#F5F2EA;color:#282923;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+p{font-size:15px}
+a{color:#314A36}
+</style>
+</head>
+<body>
+<p>Redirecting to the product page… if you are not redirected, <a id="fallback" href="zoila.html">go to the ZOILA collection</a>.</p>
+<script>
+/* Legacy hash-routed product.html#slug URLs now redirect to their own static page under /products/. */
+const REDIRECTS={
+  'pothos':'products/zoila-golden-pothos-terracotta-pot.html',
+  'zz':'products/zoila-zz-plant-cream-terracotta-pot.html',
+  'palm':'products/zoila-parlour-palm-charcoal-pot.html',
+  'jade':'products/zoila-jade-plant-terracotta-pot.html',
+  'snake-designer':'products/zoila-snake-plant-designer-pot.html',
+  'peace-lily':'products/zoila-peace-lily-sand-pot.html',
+  'snake-terracotta':'products/zoila-snake-plant-terracotta-pot.html'
+};
+const slug=(location.hash||'#pothos').slice(1);
+const target=REDIRECTS[slug]||'zoila.html';
+document.getElementById('fallback').href=target;
+location.replace(target);
+</script>
+</body>
+</html>
