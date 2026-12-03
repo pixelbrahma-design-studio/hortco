@@ -5,169 +5,246 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZOILA Snake Plant in Terracotta Self-Watering Pot | HORTCO</title>
 <meta name="description" content="Buy ZOILA Snake Plant in a premium terracotta self-watering pot. A beautiful indoor plant with upright green patterned leaves, inner nursery pot and potting mix. Perfect for modern homes and offices.">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
-  --ivory:#F5F2EA; --ivory-d:#EDE8DC;
-  --green:#314A36; --green-dark:#1e2f22; --green-pale:#EDF1EC;
-  --beige:#B5A17D; --charcoal:#282923; --border:#E2DDD3;
-  --nav-h:68px;
+  --bg:#F5F2EA; --bg-alt:#EDE8DC; --surface:#fff;
+  --heading:#000; --body:#333;
+  --text:#282923; --text-muted:#333; --text-faint:#333;
+  --accent:#282923; --accent-dark:#000; --accent-pale:#EFEEEA;
+  --badge:#333; --border:#E2DDD3;
+  --wa:#282923; --wa-dark:#000;
+
+  --fs-xs:12px;  --lh-xs:16px;
+  --fs-sm:14px;  --lh-sm:20px;
+  --fs-md:16px;  --lh-md:22px;
+  --fs-lg:18px;  --lh-lg:24px;
+  --fs-xl:20px;  --lh-xl:32px;
+  --fs-2xl:24px; --lh-2xl:32px;
+  --fs-3xl:30px; --lh-3xl:48px;
+  --font-serif:'Fraunces',Georgia,serif;
+  --font-sans:'Inter',system-ui,sans-serif;
+
+  --section-y:110px;
+  --section-x-mobile:20px;
+  --section-x-desktop:60px;
+  --max-w:1536px;
+
+  --nav-h:48px;
+  --nav-h-tablet:56px;
+  --nav-h-desktop:84px;
+
   --ease:cubic-bezier(.22,.68,0,1.2); --ease-out:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'General Sans',system-ui,sans-serif;background:var(--ivory);color:var(--charcoal);overflow-x:hidden}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);overflow-x:hidden;font-size:var(--fs-md);line-height:var(--lh-md)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit}
 
-/* NAV */
-.nav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--ivory);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s,box-shadow .35s}
-.nav.scrolled{box-shadow:0 2px 24px rgba(40,41,35,.07)}
-.nav-inner{max-width:1400px;margin:0 auto;padding:0 36px;height:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px}
-.nav-logo{position:relative;display:block;width:166px;height:32px;overflow:hidden}
-.nav-logo img{position:absolute;left:-18px;top:-88px;width:201px;height:201px;max-width:none}
-.nav-logo-txt{font-size:36px;font-weight:600;letter-spacing:-.03em;color:var(--charcoal)}
-.nav-links{display:flex;gap:32px;list-style:none;justify-content:center}
+/* SHARED */
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 var(--section-x-mobile)}
+@media(min-width:1024px){.wrap{padding:0 var(--section-x-desktop)}}
+.sec-label{display:block;font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--badge);font-weight:500;margin-bottom:14px}
+
+/* ═══ ANNOUNCEMENT BAR */
+.abar{background:#F5F2EA}
+.abar-inner{
+  max-width:var(--max-w);margin:0 auto;padding:9px var(--section-x-mobile);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--text-muted);flex-wrap:wrap;
+}
+@media(min-width:1024px){.abar-inner{padding:9px var(--section-x-desktop)}}
+.abar-inner a{text-decoration:underline;color:var(--text);font-weight:500}
+
+/* ═══ NAV */
+.nav{
+  position:sticky;top:0;z-index:200;height:var(--nav-h);
+  background:var(--bg);border-bottom:1px solid var(--border);
+  transition:background .3s,border-color .3s,box-shadow .3s,height .2s;
+}
+.nav.scrolled{box-shadow:0 2px 20px rgba(40,41,35,.06)}
+@media(min-width:768px){.nav{height:var(--nav-h-tablet)}}
+@media(min-width:1024px){.nav{height:var(--nav-h-desktop)}}
+.nav-inner{
+  max-width:var(--max-w);margin:0 auto;padding:0 var(--section-x-mobile);
+  height:100%;position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+@media(min-width:1024px){.nav-inner{padding:0 var(--section-x-desktop)}}
+.nav-logo{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:block;width:150px;height:29px;overflow:hidden;flex-shrink:0;
+}
+.nav-logo img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;max-width:none}
+@media(min-width:1024px){.nav-logo{width:172px;height:33px}}
+.nav-logo-txt{font-family:var(--font-serif);font-size:30px;font-weight:500;color:var(--heading)}
+.nav-links{display:none;list-style:none}
+@media(min-width:1280px){.nav-links{display:flex;gap:32px;justify-content:flex-start}}
 .nav-links>li{position:relative}
-.nav-links>li>a{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(40,41,35,.65);position:relative;transition:color .2s}
+.nav-links>li>a{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--font-sans);font-size:15px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--text-muted);position:relative;transition:color .15s ease-in-out;
+}
 .nav-links>li>a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease-out)}
-.nav-links>li>a:hover{color:var(--charcoal)}
+.nav-links>li>a:hover{color:var(--text)}
 .nav-links>li>a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav-caret{width:9px;height:9px;flex-shrink:0;transition:transform .25s var(--ease-out)}
 .nav-links>li:hover .nav-caret{transform:rotate(180deg)}
-.nav-dd{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:14px;min-width:230px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s var(--ease-out),visibility .22s}
+.nav-dd{position:absolute;top:100%;left:0;padding-top:14px;min-width:220px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease-out),visibility .2s}
 .nav-links>li:hover .nav-dd{opacity:1;visibility:visible;pointer-events:auto}
-.nav-dd-card{background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(40,41,35,.16);padding:8px;display:flex;flex-direction:column;gap:2px;transform:translateY(6px);transition:transform .22s var(--ease-out)}
+.nav-dd-card{background:var(--surface);box-shadow:0 18px 44px rgba(40,41,35,.14);padding:8px;display:flex;flex-direction:column;gap:2px;transform:translateY(6px);transition:transform .2s var(--ease-out)}
 .nav-links>li:hover .nav-dd-card{transform:translateY(0)}
-.nav-dd a{padding:11px 16px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--charcoal);white-space:nowrap;transition:background .15s,color .15s}
+.nav-dd a{padding:11px 16px;font-size:var(--fs-sm);font-weight:400;color:var(--text);white-space:nowrap;transition:background .15s,color .15s}
 .nav-dd a::after{display:none}
-.nav-dd a:hover{background:var(--green-pale);color:var(--green)}
-.nav-actions{display:flex;align-items:center;gap:12px;justify-content:flex-end}
-.nav-wa{display:flex;align-items:center;gap:7px;background:#1AB554;color:#fff;padding:10px 20px;border-radius:5px;font-size:13px;font-weight:500;letter-spacing:.01em;transition:all .25s var(--ease)}
-.nav-wa:hover{background:#149647;transform:translateY(-1px)}
+.nav-dd a:hover{background:var(--accent-pale);color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-wa{display:flex;align-items:center;gap:7px;background:var(--wa);color:#fff;border:1px solid var(--wa);padding:9px 16px;font-size:var(--fs-sm);font-weight:400;letter-spacing:.02em;text-transform:uppercase;transition:background .15s ease-in-out}
+.nav-wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
+.nav-wa-txt{display:none}
+@media(min-width:480px){.nav-wa-txt{display:inline}}
+.nav-burger{display:flex;width:24px;height:16px;flex-direction:column;justify-content:space-between;cursor:pointer;background:none;border:none;padding:0;flex-shrink:0}
+@media(min-width:1280px){.nav-burger{display:none}}
+.nav-burger span{display:block;width:100%;height:2px;background:var(--text);transition:transform .25s var(--ease-out),opacity .2s}
+.nav.menu-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.menu-open .nav-burger span:nth-child(2){opacity:0}
+.nav.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1279px){
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;gap:0;padding:8px 20px 32px;overflow-y:auto;z-index:150}
+  .nav.menu-open .nav-links{display:flex}
+  .nav-links>li{width:100%}
+  .nav-links>li>a{padding:16px 0;border-bottom:1px solid var(--border);justify-content:space-between;width:100%}
+  .nav-dd{position:static;padding-top:0;opacity:1;visibility:visible;pointer-events:auto;max-height:0;overflow:hidden;transition:max-height .3s var(--ease-out)}
+  .nav-links>li.open .nav-dd{max-height:220px}
+  .nav-dd-card{box-shadow:none;background:transparent;padding:4px 0 10px 12px;transform:none}
+}
 
-/* SHARED */
-.wrap{max-width:1400px;margin:0 auto;padding:0 36px}
-.sec-label{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--beige);font-weight:600;margin-bottom:14px}
-.btn-wa{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#1AB554;color:#fff;padding:15px 28px;border-radius:5px;font-size:14px;font-weight:500;letter-spacing:.015em;transition:all .25s var(--ease)}
-.btn-wa:hover{background:#149647;transform:translateY(-2px)}
+/* BUTTONS */
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:var(--wa);color:#fff;border:1px solid var(--wa);border-radius:0;padding:14px 28px;font-family:var(--font-sans);font-size:var(--fs-sm);font-weight:400;letter-spacing:.02em;text-transform:uppercase;transition:background .15s ease-in-out,transform .15s ease-in-out}
+.btn-wa:hover{background:var(--wa-dark);border-color:var(--wa-dark);transform:translateY(-1px)}
+.btn-amazon{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:transparent;color:var(--text);border:1px solid var(--text);border-radius:0;padding:14px 28px;font-family:var(--font-sans);font-size:var(--fs-sm);font-weight:400;letter-spacing:.02em;text-transform:uppercase;transition:background .15s ease-in-out,color .15s ease-in-out,transform .15s ease-in-out}
+.btn-amazon:hover{background:var(--text);color:#fff;transform:translateY(-1px)}
 
 /* PRODUCT HERO */
-.pd-sec{padding:48px 0 160px}
-.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.pd-gallery{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(var(--nav-h) + 24px)}
-.pd-img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--green-pale)}
+.pd-sec{padding:48px 0 0;background:var(--surface)}
+.pd-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+@media(min-width:900px){.pd-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.pd-gallery{display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){.pd-gallery{position:sticky;top:calc(var(--nav-h-desktop) + 24px);flex-direction:row-reverse}}
+.pd-img{position:relative;border-radius:0;overflow:hidden;aspect-ratio:1;background:var(--accent-pale)}
 .pd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.pd-img-nav{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
-  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.85);backdrop-filter:blur(4px);color:var(--charcoal);cursor:pointer;
-  border:none;border-radius:5px;transition:background .2s;
-}
+.pd-img-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);backdrop-filter:blur(4px);color:var(--text);cursor:pointer;border:none;border-radius:0;transition:background .2s}
 .pd-img-nav:hover{background:#fff}
 .pd-img-nav.prev{left:12px}
 .pd-img-nav.next{right:12px}
 .pd-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.pd-thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--green-pale);border:2px solid transparent;transition:border-color .2s,opacity .2s;padding:0}
+@media(min-width:900px){.pd-thumbs{grid-template-columns:1fr;width:84px;flex-shrink:0;align-content:start}}
+.pd-img{flex:1 1 auto;min-width:0}
+.pd-thumb{position:relative;aspect-ratio:1;border-radius:0;overflow:hidden;cursor:pointer;background:var(--accent-pale);border:2px solid transparent;transition:border-color .2s,opacity .2s;padding:0}
 .pd-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pd-thumb.active{border-color:var(--green)}
+.pd-thumb.active{border-color:var(--text)}
 .pd-thumb:not(.active):hover{opacity:.8}
-.pd-pot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--beige);font-weight:600;margin-bottom:12px}
-.pd-name{font-size:clamp(28px,3.5vw,42px);font-weight:600;letter-spacing:-.03em;color:var(--charcoal);line-height:1.08;margin-bottom:8px}
-.pd-botanical{font-size:14px;font-style:italic;color:rgba(40,41,35,.5);margin-bottom:18px}
-.pd-tagline{font-size:18px;font-weight:500;color:var(--green);line-height:1.5;margin-bottom:18px}
-.pd-price{font-size:28px;font-weight:600;color:var(--charcoal);letter-spacing:-.02em;margin-bottom:24px}
-.pd-intro{font-size:16px;color:var(--charcoal);line-height:1.78;margin-bottom:28px}
+.pd-pot{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--badge);font-weight:500;margin-bottom:12px}
+.pd-name{font-family:var(--font-serif);font-size:clamp(28px,3.5vw,42px);font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:var(--heading);line-height:1.08;margin-bottom:8px}
+.pd-botanical{font-family:var(--font-sans);font-size:var(--fs-sm);font-style:italic;color:var(--body);margin-bottom:18px}
+.pd-tagline{font-family:var(--font-sans);font-size:var(--fs-lg);font-weight:500;color:var(--text);line-height:1.5;margin-bottom:18px}
+.pd-price{font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:500;color:var(--heading);letter-spacing:-.01em;margin-bottom:24px}
+.pd-intro{font-family:var(--font-sans);font-size:var(--fs-md);color:var(--body);line-height:1.78;margin-bottom:28px}
 .pd-kit{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 0;margin-bottom:28px}
-.pd-kit-title{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--beige);margin-bottom:14px}
+.pd-kit-title{font-family:var(--font-sans);font-size:var(--fs-sm);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--badge);margin-bottom:14px}
 .pd-kit ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.pd-kit li{font-size:15px;color:var(--charcoal);line-height:1.5;padding-left:20px;position:relative}
-.pd-kit li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green)}
-.pet-note{background:#FDF3E7;border:1px solid #F0DBB8;border-radius:10px;padding:14px 18px;font-size:13.5px;color:#7a5a1e;line-height:1.6;margin-bottom:28px}
+.pd-kit li{font-family:var(--font-sans);font-size:var(--fs-sm);color:var(--body);line-height:1.5;padding-left:20px;position:relative}
+.pd-kit li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--text)}
+.pet-note{background:#FDF3E7;border:1px solid #F0DBB8;border-radius:0;padding:14px 18px;font-family:var(--font-sans);font-size:var(--fs-sm);color:#7a5a1e;line-height:1.6;margin-bottom:28px}
 
 /* CARE + SPECS */
-.pd-lower{padding:160px 0;background:#fff;border-top:1px solid var(--border)}
-.pd-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-.care-block h2,.spec-block h2{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--charcoal);margin-bottom:22px}
+.pd-lower{padding:var(--section-y) 0;background:var(--surface)}
+.pd-lower-grid{display:grid;grid-template-columns:1fr;gap:36px}
+@media(min-width:900px){.pd-lower-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.care-block h2,.spec-block h2{font-family:var(--font-serif);font-size:var(--fs-xl);font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:var(--heading);margin-bottom:22px}
 .care-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
 .care-row:first-of-type{border-top:1px solid var(--border)}
-.care-label{flex:0 0 120px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--beige)}
-.care-val{flex:1;font-size:14.5px;color:var(--charcoal);line-height:1.6}
+.care-label{flex:0 0 120px;font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--badge)}
+.care-val{flex:1;font-family:var(--font-sans);font-size:var(--fs-sm);color:var(--body);line-height:1.6}
 .spec-table{width:100%;border-collapse:collapse}
 .spec-table tr{border-bottom:1px solid var(--border)}
 .spec-table tr:first-child{border-top:1px solid var(--border)}
-.spec-table td{padding:14px 0;font-size:14.5px;color:var(--charcoal)}
-.spec-table td:first-child{color:rgba(40,41,35,.5);width:40%}
-.spec-table td:last-child{font-weight:500}
+.spec-table td{padding:14px 0;font-family:var(--font-sans);font-size:var(--fs-sm);color:var(--body)}
+.spec-table td:first-child{color:var(--badge);width:40%}
+.spec-table td:last-child{font-weight:500;color:var(--text)}
 
 /* YOU MAY ALSO LIKE */
-.related-sec{padding:160px 0;background:var(--ivory)}
+.related-sec{padding:var(--section-y) 0;background:var(--bg-alt)}
 .related-header{margin-bottom:44px}
-.related-header .sec-label{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--beige);font-weight:600;margin-bottom:12px}
-.related-header h2{font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-.03em;color:var(--charcoal)}
-.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.pc{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
-.pc:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(40,41,35,.12)}
-.pc-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--green-pale)}
+.related-header .sec-label{display:block;font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--badge);font-weight:500;margin-bottom:12px}
+.related-header h2{font-family:var(--font-serif);font-size:35px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:var(--heading)}
+.related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(min-width:900px){.related-grid{grid-template-columns:repeat(4,1fr)}}
+.pc{display:flex;flex-direction:column}
+.pc-img{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--accent-pale)}
 .pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
-.pc:hover .pc-img img{transform:scale(1.06)}
-.pc-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
-.pc-pot{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--beige);font-weight:600;margin-bottom:5px}
-.pc-name{font-size:16px;font-weight:600;color:var(--charcoal);letter-spacing:-.01em;margin-bottom:12px}
-.pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
-.pc-price{font-size:18px;font-weight:600;color:var(--charcoal);letter-spacing:-.02em}
-.pc-view{display:flex;align-items:center;font-size:12.5px;font-weight:500;color:var(--green);padding:9px 12px;border-radius:5px;border:1px solid var(--border);transition:all .2s}
-.pc-view:hover{background:var(--green-pale)}
-
-/* CLOSING */
-.pd-closing{padding:80px 0;text-align:center;background:var(--green);color:#fff}
-.pd-closing p{font-size:22px;font-weight:600;letter-spacing:-.02em;max-width:620px;margin:0 auto 28px}
-.pd-closing .btn-wa{margin:0 auto;display:inline-flex}
+.pc:hover .pc-img img{transform:scale(1.05)}
+.pc-body{padding:16px 0 0;display:flex;flex-direction:column;flex:1}
+.pc-top-row{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.pc-name{font-family:var(--font-serif);font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:500;color:var(--heading);text-transform:uppercase;letter-spacing:.01em}
+.pc-price{font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:500;color:var(--heading)}
+.pc-desc{
+  font-family:var(--font-sans);font-size:14px;line-height:var(--lh-sm);color:var(--body);
+  margin-bottom:16px;flex:1;padding-top:8px;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  min-height:calc(var(--lh-sm) * 2 + 8px);
+}
+.pc-actions{display:flex;gap:8px;margin-top:auto}
+.pc-wa{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  background:var(--wa);color:#fff;padding:10px 6px;
+  font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;
+  transition:background .15s ease-in-out;text-align:center;
+}
+.pc-wa:hover{background:var(--wa-dark)}
+.pc-amazon{
+  flex:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  background:transparent;color:var(--text);border:1px solid var(--text);padding:10px 6px;
+  font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;
+  transition:all .15s ease-in-out;text-align:center;
+}
+.pc-amazon:hover{background:var(--text);color:#fff}
 
 /* FOOTER */
-.footer{background:var(--charcoal);padding:80px 0 36px}
-.footer-logo-wrap{position:relative;display:block;width:228px;height:44px;overflow:hidden;margin:0 auto 16px 0;text-align:left}
-.footer-logo{position:absolute;left:-25px;top:-121px;width:276px;height:276px;max-width:none;filter:brightness(0) invert(1);opacity:.75}
-.footer-logo-txt{font-size:30px;font-weight:600;letter-spacing:-.03em;color:rgba(245,242,234,.6);margin-bottom:16px}
-.footer-tagline{font-size:14.5px;color:rgba(245,242,234,.35);line-height:1.72;max-width:240px;margin-bottom:0}
-.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:64px}
-.fcol-title{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,242,234,.4);font-weight:600;margin-bottom:18px}
+.footer{background:var(--text);padding:60px 0 32px;color:#fff}
+.footer-logo-wrap{position:relative;display:block;width:228px;height:44px;overflow:hidden;margin:0 0 16px}
+.footer-logo{position:absolute;left:-25px;top:-121px;width:276px;height:276px;max-width:none;filter:brightness(0) invert(1);opacity:.8}
+.footer-logo-txt{font-family:var(--font-serif);font-size:28px;font-weight:500;color:rgba(255,255,255,.7)}
+.footer-tagline{font-size:var(--fs-sm);line-height:var(--lh-sm);color:rgba(255,255,255,.4);max-width:260px}
+.footer-top{display:grid;grid-template-columns:1fr;gap:32px;margin-bottom:48px}
+@media(min-width:640px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.footer-top{grid-template-columns:2fr 1fr 1fr 1fr 1fr}}
+.fcol-title{font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
 .flinks{list-style:none;display:flex;flex-direction:column;gap:11px}
-.flinks a{font-size:14px;color:rgba(245,242,234,.35);transition:color .2s}
-.flinks a:hover{color:rgba(245,242,234,.8)}
-.footer-bot{border-top:1px solid rgba(245,242,234,.07);padding-top:28px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(245,242,234,.22)}
-.fbot-links{display:flex;gap:24px}
-.fbot-links a{color:rgba(245,242,234,.22);transition:color .2s}
-.fbot-links a:hover{color:rgba(245,242,234,.55)}
-
-.wa-fab{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;align-items:center;gap:9px;background:#1AB554;color:#fff;padding:14px 20px;border-radius:5px;font-size:14px;font-weight:500;box-shadow:0 4px 24px rgba(26,181,84,.4);transition:all .25s var(--ease)}
-.wa-fab:hover{background:#149647;transform:translateY(-3px);box-shadow:0 8px 32px rgba(26,181,84,.5)}
+.flinks a{font-size:var(--fs-sm);color:rgba(255,255,255,.4);transition:color .15s}
+.flinks a:hover{color:#fff}
+.footer-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:var(--fs-xs);color:rgba(255,255,255,.3)}
+.fbot-links{display:flex;gap:20px}
+.fbot-links a{color:rgba(255,255,255,.3);transition:color .15s}
+.fbot-links a:hover{color:#fff}
 
 @media(max-width:900px){
-  .nav-inner{grid-template-columns:auto 1fr}
-  .nav-links{display:none}
-  .nav-logo{width:145px;height:28px}
-  .nav-logo img{width:176px;height:176px;left:-16px;top:-77px}
-  .pd-grid,.pd-lower-grid{grid-template-columns:1fr;gap:36px}
   .related-grid{grid-template-columns:repeat(2,1fr)}
-  .pd-gallery{position:static}
-  .footer-logo-wrap{width:197px;height:38px}
-  .footer-logo{width:238px;height:238px;left:-21px;top:-105px}
-  .footer-top{grid-template-columns:1fr 1fr;gap:36px}
-}
-@media(max-width:600px){
-  .wrap{padding-left:20px;padding-right:20px}
-  .nav-logo{width:124px;height:24px}
-  .nav-logo img{width:151px;height:151px;left:-13px;top:-66px}
-  .footer-logo-wrap{width:166px;height:32px}
-  .footer-logo{width:201px;height:201px;left:-18px;top:-88px}
-  .footer-top{grid-template-columns:1fr;gap:32px}
-  .footer-bot{flex-direction:column;gap:14px;text-align:center}
 }
 </style>
 </head>
 <body>
+
+<!-- ═══ ANNOUNCEMENT BAR -->
+<div class="abar">
+  <div class="abar-inner">
+    <span>Free delivery on orders above ₹999 | <a href="../index.html#products">Shop ZOILA Indoor Plants</a></span>
+  </div>
+</div>
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
@@ -176,36 +253,28 @@ a{color:inherit;text-decoration:none}
     </a>
     <ul class="nav-links">
       <li>
-        <a href="../index.html#essentials">Shop
+        <a href="../zoila.html">Shop
           <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </a>
         <div class="nav-dd">
           <div class="nav-dd-card">
-            <a href="../index.html#essentials">HORTCO Growing Media</a>
+            <a href="../index.html#products">All Products</a>
             <a href="../zoila.html">ZOILA Indoor Plants</a>
           </div>
         </div>
       </li>
-      <li>
-        <a href="../index.html#services">Services
-          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </a>
-        <div class="nav-dd">
-          <div class="nav-dd-card">
-            <a href="../index.html#lead-form">Landscaping</a>
-            <a href="../index.html#lead-form">Kitchen Gardens</a>
-            <a href="../index.html#lead-form">Indoor Forests</a>
-          </div>
-        </div>
-      </li>
-      <li><a href="../index.html#journal">Learn</a></li>
-      <li><a href="../index.html#about">Our Story</a></li>
+      <li><a href="../index.html#garden-plants">Garden Plants</a></li>
+      <li><a href="../index.html#fruit-plants">Fruit Plants</a></li>
+      <li><a href="../index.html#harvest">Harvest</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="nav-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener">
+      <a class="nav-wa" href="https://wa.me/918078321058" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-        Order Now
+        <span class="nav-wa-txt">Order Now</span>
       </a>
+      <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </nav>
@@ -244,10 +313,13 @@ a{color:inherit;text-decoration:none}
           <ul><li>Healthy live Snake Plant</li><li>Premium terracotta self-watering pot</li><li>Inner plastic nursery pot</li><li>Suitable potting mix</li><li>Decorative clay balls for the top layer</li></ul>
         </div>
         <div class="pet-note">⚠ Pet Safety: Snake Plants are toxic to cats and dogs if ingested. Keep the plant out of their reach.</div>
-        <a class="btn-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Snake%20Plant%20(Terracotta%20Self-Watering%20Pot)%20(%E2%82%B9439).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
+        <div class="btn-row">
+          <a class="btn-wa" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Snake%20Plant%20(Terracotta%20Self-Watering%20Pot)%20(%E2%82%B9439).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
           Order on WhatsApp
         </a>
+          <a class="btn-amazon" href="#" target="_blank" rel="noopener">Buy on Amazon</a>
+        </div>
       </div>
     </div>
   </div>
@@ -271,65 +343,74 @@ a{color:inherit;text-decoration:none}
 <section class="related-sec">
   <div class="wrap">
     <div class="related-header">
-      <span class="sec-label">You May Also Like</span>
-      <h2>More from the ZOILA Collection</h2>
+      <h2>You May Also Like</h2>
     </div>
     <div class="related-grid">
-      <a class="pc" href="zoila-golden-pothos-terracotta-pot.html">
-        <div class="pc-img"><img src="../wetransfer_hortco-images_2026-11-28_0631/Money%20plant/Pothos%20main%20image.png" alt="ZOILA Golden Pothos" loading="lazy"></div>
+      <div class="pc">
+        <a class="pc-img" href="zoila-golden-pothos-terracotta-pot.html">
+          <img src="../wetransfer_hortco-images_2026-11-28_0631/Money%20plant/Pothos%20main%20image.png" alt="ZOILA Golden Pothos Terracotta Pot" loading="lazy">
+        </a>
         <div class="pc-body">
-          <div class="pc-pot">Terracotta Pot</div>
-          <div class="pc-name">Golden Pothos</div>
-          <div class="pc-row">
+          <div class="pc-top-row">
+            <div class="pc-name">ZOILA Golden Pothos Terracotta Pot</div>
             <span class="pc-price">₹379</span>
-            <span class="pc-view">View &rarr;</span>
+          </div>
+          <p class="pc-desc">A little golden-green companion for your everyday spaces.</p>
+          <div class="pc-actions">
+            <a class="pc-wa" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I'd%20like%20to%20order%20the%20ZOILA%20Golden%20Pothos%20Terracotta%20Pot%20(%E2%82%B9379).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">Buy WhatsApp</a>
+            <a class="pc-amazon" href="#" target="_blank" rel="noopener">Buy Amazon</a>
           </div>
         </div>
-      </a>
-      <a class="pc" href="zoila-zz-plant-cream-terracotta-pot.html">
-        <div class="pc-img"><img src="../wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt="ZOILA ZZ Plant" loading="lazy"></div>
+      </div>
+      <div class="pc">
+        <a class="pc-img" href="zoila-zz-plant-cream-terracotta-pot.html">
+          <img src="../wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt="ZOILA ZZ Plant Cream Terracotta Pot" loading="lazy">
+        </a>
         <div class="pc-body">
-          <div class="pc-pot">Cream Terracotta Pot</div>
-          <div class="pc-name">ZZ Plant</div>
-          <div class="pc-row">
+          <div class="pc-top-row">
+            <div class="pc-name">ZOILA ZZ Plant Cream Terracotta Pot</div>
             <span class="pc-price">₹549</span>
-            <span class="pc-view">View &rarr;</span>
+          </div>
+          <p class="pc-desc">A little green. A calmer space. An easy, low-maintenance companion for every day.</p>
+          <div class="pc-actions">
+            <a class="pc-wa" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I'd%20like%20to%20order%20the%20ZOILA%20ZZ%20Plant%20Cream%20Terracotta%20Pot%20(%E2%82%B9549).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">Buy WhatsApp</a>
+            <a class="pc-amazon" href="#" target="_blank" rel="noopener">Buy Amazon</a>
           </div>
         </div>
-      </a>
-      <a class="pc" href="zoila-parlour-palm-charcoal-pot.html">
-        <div class="pc-img"><img src="../wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="ZOILA Parlour Palm" loading="lazy"></div>
+      </div>
+      <div class="pc">
+        <a class="pc-img" href="zoila-parlour-palm-charcoal-pot.html">
+          <img src="../wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="ZOILA Parlour Palm Charcoal Pot" loading="lazy">
+        </a>
         <div class="pc-body">
-          <div class="pc-pot">Charcoal Pot</div>
-          <div class="pc-name">Parlour Palm</div>
-          <div class="pc-row">
+          <div class="pc-top-row">
+            <div class="pc-name">ZOILA Parlour Palm Charcoal Pot</div>
             <span class="pc-price">₹489</span>
-            <span class="pc-view">View &rarr;</span>
+          </div>
+          <p class="pc-desc">Bring a little calm into your space with graceful, feathery green fronds.</p>
+          <div class="pc-actions">
+            <a class="pc-wa" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I'd%20like%20to%20order%20the%20ZOILA%20Parlour%20Palm%20Charcoal%20Pot%20(%E2%82%B9489).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">Buy WhatsApp</a>
+            <a class="pc-amazon" href="#" target="_blank" rel="noopener">Buy Amazon</a>
           </div>
         </div>
-      </a>
-      <a class="pc" href="zoila-jade-plant-terracotta-pot.html">
-        <div class="pc-img"><img src="../wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png" alt="ZOILA Jade Plant" loading="lazy"></div>
+      </div>
+      <div class="pc">
+        <a class="pc-img" href="zoila-jade-plant-terracotta-pot.html">
+          <img src="../wetransfer_hortco-images_2026-11-28_0631/Jade-image/Zoila_Jade%20main%20image.png" alt="ZOILA Jade Plant Terracotta Self-Watering Pot" loading="lazy">
+        </a>
         <div class="pc-body">
-          <div class="pc-pot">Terracotta Self-Watering Pot</div>
-          <div class="pc-name">Jade Plant</div>
-          <div class="pc-row">
+          <div class="pc-top-row">
+            <div class="pc-name">ZOILA Jade Plant Terracotta Self-Watering Pot</div>
             <span class="pc-price">₹399</span>
-            <span class="pc-view">View &rarr;</span>
+          </div>
+          <p class="pc-desc">A little tree. A little calm. A beautiful everyday companion.</p>
+          <div class="pc-actions">
+            <a class="pc-wa" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I'd%20like%20to%20order%20the%20ZOILA%20Jade%20Plant%20Terracotta%20Self-Watering%20Pot%20(%E2%82%B9399).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">Buy WhatsApp</a>
+            <a class="pc-amazon" href="#" target="_blank" rel="noopener">Buy Amazon</a>
           </div>
         </div>
-      </a>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="pd-closing">
-  <div class="wrap">
-    <p>With its distinctive upright form, beautiful patterned foliage and earthy terracotta pot, the ZOILA Snake Plant is a wonderful way to bring nature into your everyday spaces. ZOILA — Create Calmer Spaces.</p>
-    <a class="btn-wa" href="https://wa.me/919876543210?text=Hi%20HORTCO!%20I%27d%20like%20to%20order%20the%20ZOILA%20Snake%20Plant%20(Terracotta%20Self-Watering%20Pot)%20(%E2%82%B9439).%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-      Order on WhatsApp
-    </a>
   </div>
 </section>
 
@@ -340,32 +421,27 @@ a{color:inherit;text-decoration:none}
         <div class="footer-logo-wrap">
           <img class="footer-logo" src="../wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO" onerror="this.outerHTML='<div class=footer-logo-txt>HORTCO</div>'">
         </div>
-        <p class="footer-tagline" style="max-width:none;white-space:nowrap">HORTCO — Growing Better Together.</p>
-        <p class="footer-tagline" style="margin-top:16px">
-          Order on WhatsApp<br>
-          <a href="https://wa.me/919876543210" target="_blank" style="color:rgba(245,242,234,.5)">+91 98765 43210</a>
-        </p>
+        <p class="footer-tagline">HORTCO — Growing Better Together.<br><br>WhatsApp: <a href="https://wa.me/918078321058" target="_blank" style="color:rgba(255,255,255,.6)">8078321058</a><br>Email: <a href="mailto:support.zoila@gmail.com" style="color:rgba(255,255,255,.6)">support.zoila@gmail.com</a></p>
+      </div>
+      <div>
+        <div class="fcol-title">Shop</div>
+        <ul class="flinks">
+          <li><a href="../index.html#products">All Products</a></li>
+          <li><a href="../zoila.html">ZOILA Collection</a></li>
+        </ul>
       </div>
       <div>
         <div class="fcol-title">Explore</div>
         <ul class="flinks">
-          <li><a href="#" target="_blank" rel="noopener">Shop Amazon Storefront</a></li>
-          <li><a href="../zoila.html">ZOILA Collection</a></li>
-          <li><a href="../index.html#journal">Plant School</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="fcol-title">Services</div>
-        <ul class="flinks">
-          <li><a href="../index.html#lead-form">Landscaping</a></li>
-          <li><a href="../index.html#lead-form">Kitchen Gardens</a></li>
-          <li><a href="../index.html#lead-form">Indoor Forests</a></li>
+          <li><a href="../index.html#garden-plants">Garden Plants</a></li>
+          <li><a href="../index.html#fruit-plants">Fruit Plants</a></li>
+          <li><a href="../index.html#harvest">HORTCO Harvest</a></li>
         </ul>
       </div>
       <div>
         <div class="fcol-title">Support</div>
         <ul class="flinks">
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="https://wa.me/918078321058" target="_blank" rel="noopener">Enquire on WhatsApp</a></li>
           <li><a href="#">FAQ</a></li>
         </ul>
       </div>
@@ -386,11 +462,6 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
-<a class="wa-fab" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
-  <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-  Order on WhatsApp
-</a>
 
 <script>
 const images=["../wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image%202.png", "../wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/2.png", "../wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/3.png", "../wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/6.png", "../wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/7.png"];
@@ -413,6 +484,26 @@ document.getElementById('pdImgNext').onclick=()=>setImage(imgIdx+1);
 
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>8)},{passive:true});
+
+const navBurger=document.getElementById('navBurger');
+if(navBurger){
+  navBurger.addEventListener('click',()=>nav.classList.toggle('menu-open'));
+}
+document.querySelectorAll('.nav-links > li').forEach(li=>{
+  const topLink=li.querySelector(':scope > a');
+  const dd=li.querySelector('.nav-dd');
+  if(dd){
+    topLink.addEventListener('click',e=>{
+      if(window.matchMedia('(max-width:1279px)').matches){
+        e.preventDefault();
+        li.classList.toggle('open');
+      }
+    });
+    dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('menu-open')));
+  }else{
+    topLink.addEventListener('click',()=>nav.classList.remove('menu-open'));
+  }
+});
 </script>
 </body>
 </html>
