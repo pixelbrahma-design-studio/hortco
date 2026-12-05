@@ -70,6 +70,7 @@ button{font-family:inherit}
 .btn-outline{background:transparent;color:var(--text)}
 .btn-outline:hover{background:var(--text);color:#fff}
 .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
 .btn-wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
 
 /* ═══ ANNOUNCEMENT BAR */
@@ -236,13 +237,6 @@ button{font-family:inherit}
 </head>
 <body>
 
-<!-- ═══ ANNOUNCEMENT BAR -->
-<div class="abar">
-  <div class="abar-inner">
-    <span>Free delivery on orders above ₹999 | <a href="index.html#products">Shop ZOILA Indoor Plants</a></span>
-  </div>
-</div>
-
 <!-- ═══ HEADER NAVIGATION -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
@@ -289,7 +283,13 @@ button{font-family:inherit}
       <p class="zh-text">Seven thoughtfully curated indoor plants — design-led greenery in premium self-watering pots, built for desks, shelves, and everyday corners that deserve a little more green.</p>
     </div>
     <div class="zh-cap-right">
-      <a class="btn" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I%27d%20like%20to%20explore%20the%20ZOILA%20indoor%20plant%20collection.%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
+      <div class="btn-row">
+        <a class="btn" href="https://wa.me/918078321058?text=Hi%20HORTCO!%20I%27d%20like%20to%20explore%20the%20ZOILA%20indoor%20plant%20collection.%20Please%20help%20me%20place%20my%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a class="btn btn-outline" href="#" target="_blank" rel="noopener">
+          <img src="Amazon_icon.png" alt="" width="16" height="16" style="flex-shrink:0">
+          Buy on Amazon
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -298,8 +298,7 @@ button{font-family:inherit}
 <section class="coll-sec" id="collection">
   <div class="wrap">
     <div class="coll-header fade">
-      <span class="sec-label">The Collection</span>
-      <h2 class="sec-title">All Seven ZOILA Plants</h2>
+      <h2 class="sec-title">All Products</h2>
     </div>
     <div class="pgrid" id="pgrid"></div>
   </div>
@@ -331,6 +330,7 @@ button{font-family:inherit}
 
 <footer class="footer">
   <div class="wrap">
+    <p class="footer-tagline" style="max-width:none;margin-bottom:24px">WhatsApp: <a href="https://wa.me/918078321058" target="_blank" style="color:rgba(255,255,255,.6)">8078321058</a> &nbsp;·&nbsp; Email: <a href="mailto:support.zoila@gmail.com" style="color:rgba(255,255,255,.6)">support.zoila@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/zoila.living/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6)">Instagram</a></p>
     <div class="footer-bot">
       <span>© 2026 HORTCO. All rights reserved.</span>
       <div class="fbot-links">
