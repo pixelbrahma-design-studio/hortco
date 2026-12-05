@@ -261,9 +261,9 @@ button{font-family:inherit}
   .edit-grid{flex-direction:row;gap:64px}
   .edit-grid.flip{flex-direction:row-reverse}
 }
-.edit-img{position:relative;width:100%;border-radius:0;overflow:hidden;aspect-ratio:4/3;background:var(--accent-pale);flex:1 1 50%}
-.edit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
-.edit-img:hover img{transform:scale(1.04)}
+.edit-img{position:relative;width:100%;max-width:560px;border-radius:0;overflow:hidden;background:var(--accent-pale);flex:0 0 auto;align-self:flex-start}
+@media(min-width:1024px){.edit-img{flex:0 0 560px;align-self:center}}
+.edit-img img{display:block;width:100%;height:auto}
 .edit-body{flex:1 1 50%}
 .edit-title{font-family:var(--font-serif);font-size:30px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);line-height:1.12;margin-bottom:16px}
 .edit-text{font-family:var(--font-sans);font-size:var(--fs-md);line-height:var(--lh-md);color:var(--body);max-width:85%;margin-bottom:24px}
@@ -471,7 +471,7 @@ button{font-family:inherit}
   <div class="wrap">
     <div class="edit-grid">
       <div class="edit-img fade">
-        <img src="wetransfer_hortco-images_2026-11-28_0631/Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image%202.png" alt="Garden plants from HORTCO" loading="lazy" onerror="this.style.display='none'">
+        <img src="Garden%20plants.png" alt="Garden plants from HORTCO" loading="lazy">
       </div>
       <div class="edit-body fade fd1">
         <span class="sec-label">Garden Plants</span>
@@ -488,7 +488,7 @@ button{font-family:inherit}
   <div class="wrap">
     <div class="edit-grid flip">
       <div class="edit-img fade">
-        <img src="wetransfer_hortco-images_2026-11-28_0631/ZZ-images/ZZ-main%20image.png" alt="Fruit plants from HORTCO" loading="lazy" onerror="this.style.display='none'">
+        <img src="Fruit%20plants.png" alt="Fruit plants from HORTCO" loading="lazy">
       </div>
       <div class="edit-body fade fd1">
         <span class="sec-label">Fruit Plants</span>
@@ -505,7 +505,7 @@ button{font-family:inherit}
   <div class="wrap">
     <div class="edit-grid">
       <div class="edit-img fade">
-        <img src="wetransfer_hortco-images_2026-11-28_0631/Palm%20plant-images/Palm-Charcoal-main%20image.png" alt="HORTCO Harvest — farm-fresh produce" loading="lazy" onerror="this.style.display='none'">
+        <img src="Hortco%20Harvest.png" alt="HORTCO Harvest — farm-fresh vegetables and fruit" loading="lazy">
       </div>
       <div class="edit-body fade fd1">
         <span class="sec-label">HORTCO Harvest</span>
