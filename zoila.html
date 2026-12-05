@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZOILA — Indoor Plant Collection | HORTCO</title>
-<meta name="description" content="Seven thoughtfully curated ZOILA indoor plants — design-led greenery in premium self-watering pots. Order directly on WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<meta name="description" content="Five thoughtfully curated ZOILA indoor plants — design-led greenery in premium self-watering pots. Order directly on WhatsApp.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
 <style>
 :root{
   --bg:#F5F2EA; --bg-alt:#EDE8DC; --surface:#fff;
@@ -24,8 +24,8 @@
   --fs-xl:20px;  --lh-xl:32px;
   --fs-2xl:24px; --lh-2xl:32px;
   --fs-3xl:30px; --lh-3xl:48px;
-  --font-serif:'Fraunces',ui-serif,Georgia,Cambria,'Times New Roman',Times,serif;
-  --font-sans:'Inter',system-ui,sans-serif;
+  --font-serif:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-sans:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 
   --section-y:110px;
   --section-x-mobile:20px;
@@ -52,7 +52,7 @@ button{font-family:inherit}
 .wrap{max-width:var(--max-w);margin:0 auto;padding:0 var(--section-x-mobile)}
 @media(min-width:1024px){.wrap{padding:0 var(--section-x-desktop)}}
 .sec-label{display:block;font-family:var(--font-sans);font-size:var(--fs-xs);line-height:var(--lh-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--badge);font-weight:500;margin-bottom:14px}
-.sec-title{font-family:var(--font-serif);font-size:25px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);line-height:1.1}
+.sec-title{font-family:var(--font-serif);font-size:30px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);line-height:1.1}
 .fade{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
 .fade.in{opacity:1;transform:translateY(0)}
 .fd1{transition-delay:.06s}.fd2{transition-delay:.13s}.fd3{transition-delay:.2s}.fd4{transition-delay:.27s}.fd5{transition-delay:.34s}
@@ -106,6 +106,7 @@ button{font-family:inherit}
 .nav-logo-txt{font-family:var(--font-serif);font-size:30px;font-weight:500;color:var(--heading)}
 .nav-links{display:none;list-style:none}
 @media(min-width:1280px){.nav-links{display:flex;gap:32px;justify-content:flex-start}}
+@media(min-width:1280px) and (max-width:1439px){.nav-links{gap:22px}}
 .nav-links>li{position:relative}
 .nav-links>li>a{
   display:flex;align-items:center;gap:5px;
@@ -133,7 +134,7 @@ button{font-family:inherit}
 .nav-dd a{padding:11px 16px;font-size:var(--fs-sm);font-weight:400;color:var(--text);white-space:nowrap;transition:background .15s,color .15s}
 .nav-dd a::after{display:none}
 .nav-dd a:hover{background:var(--accent-pale);color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-left:auto}
 .nav-wa{
   display:flex;align-items:center;gap:7px;background:var(--wa);color:#fff;border:1px solid var(--wa);
   padding:9px 16px;font-size:var(--fs-sm);font-weight:400;letter-spacing:.02em;text-transform:uppercase;
@@ -141,7 +142,10 @@ button{font-family:inherit}
 }
 .nav-wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
 .nav-wa-txt{display:none}
-@media(min-width:480px){.nav-wa-txt{display:inline}}
+@media(min-width:640px){.nav-wa-txt{display:inline}}
+.nav-contact-d{display:none;font-family:var(--font-sans);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);transition:color .15s ease-in-out}
+.nav-contact-d:hover{color:var(--text)}
+@media(min-width:1280px){.nav-contact-d{display:inline-block;margin-right:8px}.nav-contact-m{display:none}}
 .nav-burger{display:flex;width:24px;height:16px;flex-direction:column;justify-content:space-between;cursor:pointer;background:none;border:none;padding:0;flex-shrink:0}
 @media(min-width:1280px){.nav-burger{display:none}}
 .nav-burger span{display:block;width:100%;height:2px;background:var(--text);transition:transform .25s var(--ease-out),opacity .2s}
@@ -168,16 +172,16 @@ button{font-family:inherit}
 .zh-caption-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px;padding:28px var(--section-x-mobile) 0}
 .zh-cap-left{max-width:720px}
 .zh-cap-right{flex-shrink:0}
-.zh-title{font-family:var(--font-serif);font-size:35px;line-height:1.15;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:var(--heading);margin-bottom:14px}
+.zh-title{font-family:var(--font-serif);font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);margin-bottom:14px}
 .zh-text{font-family:var(--font-sans);font-size:var(--fs-md);line-height:var(--lh-md);font-weight:400;color:var(--body);margin-bottom:26px}
-@media(min-width:768px){.zh-caption-row{padding:36px var(--section-x-desktop) 0}}
+@media(min-width:1024px){.zh-caption-row{padding:36px var(--section-x-desktop) 0}}
 
 /* ═══ COLLECTION GRID (same card pattern as the homepage) */
 .coll-sec{padding:var(--section-y) 0;background:var(--surface)}
 .coll-header{text-align:left;max-width:620px;margin:0 0 56px}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap-md)}
-@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1024px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.pgrid{display:grid;grid-template-columns:1fr;gap:var(--gap-md)}
+@media(min-width:560px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr)}}
 .pc{display:flex;flex-direction:column}
 .pc-img{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--accent-pale)}
 .pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
@@ -188,7 +192,7 @@ button{font-family:inherit}
 .pc-price{font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:500;color:var(--heading)}
 .pc-desc{
   font-family:var(--font-sans);font-size:14px;line-height:var(--lh-sm);color:var(--body);
-  margin-bottom:16px;flex:1;padding-top:8px;
+  margin-bottom:16px;flex:none;padding-top:8px;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   min-height:calc(var(--lh-sm) * 2 + 8px);
 }
@@ -245,6 +249,17 @@ button{font-family:inherit}
 .fbot-links{display:flex;gap:20px}
 .fbot-links a{color:rgba(255,255,255,.3);transition:color .15s}
 .fbot-links a:hover{color:#fff}
+
+/* ═══ MOBILE RESPONSIVE */
+.pc{container-type:inline-size;min-width:0}
+@container (max-width:250px){.pc-actions{flex-direction:column}.pc-actions>*{flex:none}}
+.zh-cap-right{flex-shrink:1;max-width:100%}
+@media(max-width:639px){
+  :root{--section-y:72px}
+  .btn{padding:12px 20px;white-space:normal}
+  .zh-cap-right,.zh-cap-right .btn-row{width:100%}
+  .zh-cap-right .btn{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -271,8 +286,10 @@ button{font-family:inherit}
       <li><a href="index.html#garden-plants">Garden Plants</a></li>
       <li><a href="index.html#fruit-plants">Fruit Plants</a></li>
       <li><a href="index.html#harvest">Harvest</a></li>
+      <li class="nav-contact-m"><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-actions">
+      <a class="nav-contact-d" href="contact.html">Contact</a>
       <a class="nav-wa" href="https://wa.me/918078321058" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
         <span class="nav-wa-txt">Order Now</span>
@@ -292,7 +309,7 @@ button{font-family:inherit}
   <div class="wrap zh-caption-row">
     <div class="zh-cap-left">
       <h1 class="zh-title">A Living Companion for Every Space</h1>
-      <p class="zh-text">Seven thoughtfully curated indoor plants — design-led greenery in premium self-watering pots, built for desks, shelves, and everyday corners that deserve a little more green.</p>
+      <p class="zh-text">Five thoughtfully curated indoor plants — design-led greenery in premium self-watering pots, built for desks, shelves, and everyday corners that deserve a little more green.</p>
     </div>
     <div class="zh-cap-right">
       <div class="btn-row">
@@ -366,8 +383,7 @@ button{font-family:inherit}
     <div class="footer-bot">
       <span>© 2026 HORTCO. All rights reserved.</span>
       <div class="fbot-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+        <a href="contact.html">Contact Us</a>
       </div>
     </div>
   </div>
@@ -378,13 +394,11 @@ const B='wetransfer_hortco-images_2026-11-28_0631/';
 const WA='918078321058';
 
 const PRODUCTS=[
-  {slug:'pothos',file:'zoila-golden-pothos-terracotta-pot.html',name:'ZOILA Golden Pothos Terracotta Pot',price:379,img:B+'Money%20plant/Pothos%20main%20image.png',tag:'A little golden-green companion for your everyday spaces.'},
-  {slug:'jade',file:'zoila-jade-plant-terracotta-pot.html',name:'ZOILA Jade Plant Terracotta Self-Watering Pot',price:399,img:B+'Jade-image/Zoila_Jade%20main%20image.png',tag:'A little tree. A little calm. A beautiful everyday companion.'},
-  {slug:'snake-designer',file:'zoila-snake-plant-designer-pot.html',name:'ZOILA Snake Plant Designer Pot',price:439,img:B+'Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png',tag:'Strong form. Natural beauty. Everyday calm. A graceful, upright companion for modern spaces.'},
-  {slug:'snake-terracotta',file:'zoila-snake-plant-terracotta-pot.html',name:'ZOILA Snake Plant Terracotta Self-Watering Pot',price:439,img:B+'Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image%202.png',tag:'Strong form. Natural beauty. Everyday calm. A graceful, upright companion for modern spaces.'},
-  {slug:'peace-lily',file:'zoila-peace-lily-sand-pot.html',name:'ZOILA Peace Lily Sand Pot',price:549,img:B+'Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image%202.png',tag:'A little elegance. A little nature. A calmer, more graceful everyday space.'},
-  {slug:'zz',file:'zoila-zz-plant-cream-terracotta-pot.html',name:'ZOILA ZZ Plant Cream Terracotta Pot',price:549,img:B+'ZZ-images/ZZ-main%20image.png',tag:'A little green. A calmer space. An easy, low-maintenance companion for every day.'},
-  {slug:'palm',file:'zoila-parlour-palm-charcoal-pot.html',name:'ZOILA Parlour Palm Charcoal Pot',price:489,img:B+'Palm%20plant-images/Palm-Charcoal-main%20image.png',tag:'Bring a little calm into your space with graceful, feathery green fronds.'},
+  {slug:'pothos',file:'zoila-golden-pothos-terracotta-pot.html',name:'ZOILA Money plant – Self-Watering Terracotta Pot',price:379,img:B+'Money%20plant/Pothos%20main%20image.png',tag:'Live Golden Pothos indoor plant in a self-watering terracotta pot with an inner pot, water reservoir and potting mix. A fresh green companion for desks, shelves and home interiors.'},
+  {slug:'jade',file:'zoila-jade-plant-terracotta-pot.html',name:'ZOILA Jade Plant – Self-Watering Terracotta Pot',price:399,img:B+'Jade-image/Zoila_Jade%20main%20image.png',tag:'Live Jade indoor plant in a self-watering terracotta pot with an inner pot, water reservoir and potting mix. Its sculptural green form adds a natural touch to desks, shelves and modern interiors.'},
+  {slug:'snake-designer',file:'zoila-snake-plant-designer-pot.html',name:'ZOILA Snake Plant – Self-Watering Terracotta Pot',price:439,img:B+'Snake%20plant-images/Snake%20plant-Sand%20pot-main%20image.png',tag:'Live Snake Plant indoor plant in a self-watering designer pot with an inner pot, water reservoir and potting mix. Its upright patterned leaves bring a bold, natural accent to home and office spaces.'},
+  {slug:'zz',file:'zoila-zz-plant-cream-terracotta-pot.html',name:'ZOILA ZZ Plant – Self-Watering Terracotta Pot',price:549,img:B+'ZZ-images/ZZ-main%20image.png',tag:'Live ZZ indoor plant in a self-watering terracotta pot with an inner pot, water reservoir and potting mix. Its glossy green leaves add a touch of elegance to desks, shelves and modern interiors.'},
+  {slug:'palm',file:'zoila-parlour-palm-charcoal-pot.html',name:'ZOILA Parlour Palm – Self-Watering Terracotta Pot',price:489,img:B+'Palm%20plant-images/Palm-Charcoal-main%20image.png',tag:'Live Parlour Palm indoor plant in a self-watering terracotta pot with an inner pot, water reservoir and potting mix. Its graceful, feathery green fronds bring a refreshing tropical touch to home and office spaces.'},
 ];
 
 function waLink(name,price){

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us — HORTCO</title>
+<meta name="description" content="Contact HORTCO — message us on WhatsApp, email support.zoila@gmail.com, or follow ZOILA on Instagram.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   Structure/spacing/type-scale adapted from the Blue Bottle Coffee
+   reference site; all color + content values are HORTCO's own brand.
+═══════════════════════════════════════════════════════════ */
+:root{
+  /* — colors (HORTCO brand, mapped to Blue-Bottle-style roles) — */
+  --bg:#F5F2EA;          /* warm ivory — plays the "ricePaper" role: background, never pure white */
+  --bg-alt:#EDE8DC;       /* secondary ivory surface */
+  --surface:#fff;         /* card / white-section surface */
+  --heading:#000;         /* all headings */
+  --body:#333;            /* all body / content text, menu */
+  --text:#282923;         /* UI elements — default button/footer bg */
+  --text-muted:#333;
+  --text-faint:#333;
+  --accent:#282923;       /* monochrome — was forest green */
+  --accent-dark:#000;
+  --accent-pale:#EFEEEA;
+  --badge:#333;
+  --border:#E2DDD3;
+  --wa:#282923;           /* monochrome — WhatsApp buttons no longer green */
+  --wa-dark:#000;
+
+  /* — type scale (exact Blue Bottle scale: size/line-height) — */
+  --fs-xs:12px;  --lh-xs:16px;
+  --fs-sm:14px;  --lh-sm:20px;
+  --fs-md:16px;  --lh-md:22px;
+  --fs-lg:18px;  --lh-lg:24px;
+  --fs-xl:20px;  --lh-xl:32px;
+  --fs-2xl:24px; --lh-2xl:32px;
+  --fs-3xl:30px; --lh-3xl:48px;
+  --font-serif:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-sans:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* — spacing scale — */
+  --section-y:110px;            /* dominant vertical section rhythm */
+  --section-x-mobile:20px;
+  --section-x-desktop:60px;
+  --max-w:1536px;
+  --gap-lg:40px;
+  --gap-md:28px;
+
+  /* — nav height progression — */
+  --nav-h:48px;
+  --nav-h-tablet:56px;
+  --nav-h-desktop:84px;
+
+  --ease:cubic-bezier(.22,.68,0,1.2);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+/* ═══ RESET */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);overflow-x:hidden;font-size:var(--fs-md);line-height:var(--lh-md)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+/* ═══ SHARED */
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 var(--section-x-mobile)}
+@media(min-width:1024px){.wrap{padding:0 var(--section-x-desktop)}}
+.sec-label{display:block;font-family:var(--font-sans);font-size:var(--fs-xs);line-height:var(--lh-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--badge);font-weight:500;margin-bottom:14px}
+.sec-title{font-family:var(--font-serif);font-size:30px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);line-height:1.1}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.fade.in{opacity:1;transform:translateY(0)}
+.fd1{transition-delay:.06s}.fd2{transition-delay:.13s}.fd3{transition-delay:.2s}.fd4{transition-delay:.27s}.fd5{transition-delay:.34s}
+.sec-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+
+/* ═══ BUTTONS — sharp corners, Blue-Bottle signature look */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-sans);font-size:var(--fs-md);font-weight:400;letter-spacing:.02em;text-transform:uppercase;
+  padding:12px 36px;border-radius:0;border:1px solid var(--text);
+  background:var(--text);color:#fff;cursor:pointer;
+  transition:background .15s ease-in-out,border-color .15s ease-in-out,transform .15s ease-in-out;
+  white-space:nowrap;
+}
+.btn:hover{background:#000;border-color:#000;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text)}
+.btn-outline:hover{background:var(--text);color:#fff}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
+
+/* ═══ ANNOUNCEMENT BAR */
+.abar{background:#F5F2EA}
+.abar-inner{
+  max-width:var(--max-w);margin:0 auto;padding:9px var(--section-x-mobile);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--text-muted);flex-wrap:wrap;
+}
+@media(min-width:1024px){.abar-inner{padding:9px var(--section-x-desktop)}}
+.abar-inner a{text-decoration:underline;color:var(--text);font-weight:500}
+
+/* ═══ NAV */
+.nav{
+  position:sticky;top:0;z-index:200;height:var(--nav-h);
+  background:var(--bg);border-bottom:1px solid var(--border);
+  transition:background .3s,border-color .3s,box-shadow .3s,height .2s;
+}
+.nav.scrolled{box-shadow:0 2px 20px rgba(40,41,35,.06)}
+@media(min-width:768px){.nav{height:var(--nav-h-tablet)}}
+@media(min-width:1024px){.nav{height:var(--nav-h-desktop)}}
+.nav-inner{
+  max-width:var(--max-w);margin:0 auto;padding:0 var(--section-x-mobile);
+  height:100%;position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+@media(min-width:1024px){.nav-inner{padding:0 var(--section-x-desktop)}}
+.nav-logo{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:block;width:150px;height:29px;overflow:hidden;flex-shrink:0;
+}
+.nav-logo img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;max-width:none}
+@media(min-width:1024px){.nav-logo{width:172px;height:33px}}
+.nav-logo-txt{font-family:var(--font-serif);font-size:30px;font-weight:500;color:var(--heading)}
+.nav-links{display:none;list-style:none}
+@media(min-width:1280px){.nav-links{display:flex;gap:32px;justify-content:flex-start}}
+@media(min-width:1280px) and (max-width:1439px){.nav-links{gap:22px}}
+.nav-links>li{position:relative}
+.nav-links>li>a{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--font-sans);font-size:15px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--text-muted);position:relative;transition:color .15s ease-in-out;
+}
+.nav-links>li>a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease-out);
+}
+.nav-links>li>a:hover{color:var(--text)}
+.nav-links>li>a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-caret{width:9px;height:9px;flex-shrink:0;transition:transform .25s var(--ease-out)}
+.nav-links>li:hover .nav-caret{transform:rotate(180deg)}
+.nav-dd{
+  position:absolute;top:100%;left:0;padding-top:14px;min-width:220px;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease-out),visibility .2s;
+}
+.nav-links>li:hover .nav-dd{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dd-card{
+  background:var(--surface);box-shadow:0 18px 44px rgba(40,41,35,.14);padding:8px;
+  display:flex;flex-direction:column;gap:2px;transform:translateY(6px);transition:transform .2s var(--ease-out);
+}
+.nav-links>li:hover .nav-dd-card{transform:translateY(0)}
+.nav-dd a{padding:11px 16px;font-size:var(--fs-sm);font-weight:400;color:var(--text);white-space:nowrap;transition:background .15s,color .15s}
+.nav-dd a::after{display:none}
+.nav-dd a:hover{background:var(--accent-pale);color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-left:auto}
+.nav-wa{
+  display:flex;align-items:center;gap:7px;background:var(--wa);color:#fff;border:1px solid var(--wa);
+  padding:9px 16px;font-size:var(--fs-sm);font-weight:400;letter-spacing:.02em;text-transform:uppercase;
+  transition:background .15s ease-in-out;
+}
+.nav-wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
+.nav-wa-txt{display:none}
+@media(min-width:640px){.nav-wa-txt{display:inline}}
+.nav-contact-d{display:none;font-family:var(--font-sans);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);transition:color .15s ease-in-out}
+.nav-contact-d:hover{color:var(--text)}
+@media(min-width:1280px){.nav-contact-d{display:inline-block;margin-right:8px}.nav-contact-m{display:none}}
+.nav-burger{display:flex;width:24px;height:16px;flex-direction:column;justify-content:space-between;cursor:pointer;background:none;border:none;padding:0;flex-shrink:0}
+@media(min-width:1280px){.nav-burger{display:none}}
+.nav-burger span{display:block;width:100%;height:2px;background:var(--text);transition:transform .25s var(--ease-out),opacity .2s}
+.nav.menu-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.menu-open .nav-burger span:nth-child(2){opacity:0}
+.nav.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1279px){
+  .nav-links{
+    position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--bg);
+    flex-direction:column;gap:0;padding:8px 20px 32px;overflow-y:auto;z-index:150;
+  }
+  .nav.menu-open .nav-links{display:flex}
+  .nav-links>li{width:100%}
+  .nav-links>li>a{padding:16px 0;border-bottom:1px solid var(--border);justify-content:space-between;width:100%}
+  .nav-dd{position:static;padding-top:0;opacity:1;visibility:visible;pointer-events:auto;max-height:0;overflow:hidden;transition:max-height .3s var(--ease-out)}
+  .nav-links>li.open .nav-dd{max-height:220px}
+  .nav-dd-card{box-shadow:none;background:transparent;padding:4px 0 10px 12px;transform:none}
+}
+
+/* ═══ SECTION 1 — HERO (single banner image, caption below) */
+.hero{background:var(--surface)}
+.hero-img{width:100%}
+.hero-img img{display:block;width:100%;height:auto}
+.hero-caption-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px;padding:28px var(--section-x-mobile) 0}
+.hero-cap-left{max-width:720px}
+.hero-cap-right{flex-shrink:0}
+.hero-title{font-family:var(--font-serif);font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);margin-bottom:14px}
+.hero-text{font-family:var(--font-sans);font-size:var(--fs-md);line-height:var(--lh-md);font-weight:400;color:var(--body);margin-bottom:26px}
+@media(min-width:700px){.hero-text{white-space:nowrap}}
+@media(min-width:1024px){.hero-caption-row{padding:36px var(--section-x-desktop) 0}}
+
+/* ═══ SECTION 2 — ALL PRODUCTS (horizontal carousel, Blue-Bottle pattern) */
+.products-sec{padding:var(--section-y) 0;background:var(--surface)}
+.pgrid-wrap{position:relative;margin-top:var(--gap-lg)}
+.pgrid{overflow:hidden}
+.pgrid-track{display:flex;gap:var(--gap-md);transition:transform .5s var(--ease-out)}
+.pc{flex:0 0 calc(50% - 14px);display:flex;flex-direction:column}
+@media(min-width:640px){.pc{flex:0 0 calc(33.333% - 19px)}}
+@media(min-width:1024px){.pc{flex:0 0 calc(25% - 21px)}}
+.pc-img{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--accent-pale)}
+.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.pc:hover .pc-img img{transform:scale(1.05)}
+.pc-body{padding:16px 0 0;display:flex;flex-direction:column;flex:1}
+.pc-top-row{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.pc-name{font-family:var(--font-serif);font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:500;color:var(--heading);text-transform:uppercase;letter-spacing:.01em}
+.pc-price{font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:500;color:var(--heading)}
+.pc-desc{
+  font-family:var(--font-sans);font-size:14px;line-height:var(--lh-sm);color:var(--body);
+  margin-bottom:16px;flex:none;padding-top:8px;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  min-height:calc(var(--lh-sm) * 2 + 8px);
+}
+.pc-actions{display:flex;gap:8px;margin-top:auto}
+.pc-wa{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  background:var(--wa);color:#fff;padding:10px 6px;
+  font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;
+  transition:background .15s ease-in-out;text-align:center;
+}
+.pc-wa:hover{background:var(--wa-dark)}
+.pc-amazon{
+  flex:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  background:transparent;color:var(--text);border:1px solid var(--text);padding:10px 6px;
+  font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;
+  transition:all .15s ease-in-out;text-align:center;
+}
+.pc-amazon:hover{background:var(--text);color:#fff}
+.pc-amazon{gap:6px}
+.amz-ic{flex-shrink:0;transition:filter .15s ease-in-out}
+.pc-amazon:hover .amz-ic,.btn-amazon:hover .amz-ic,.btn-outline:hover .amz-ic{filter:brightness(0) invert(1)}
+.pgrid-nav{
+  position:absolute;top:35%;transform:translateY(-50%);z-index:3;
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface);color:var(--text);cursor:pointer;border:1px solid var(--border);
+  transition:transform .5s var(--ease-out),background .15s;
+}
+.pgrid-nav:hover{background:var(--bg-alt)}
+.pgrid-nav.prev{left:-24px}
+.pgrid-nav.next{right:-24px}
+.pgrid-nav[disabled]{opacity:.3;cursor:default;pointer-events:none}
+@media(max-width:1023px){
+  .pgrid-nav{width:36px;height:36px}
+  .pgrid-nav.prev{left:-6px}
+  .pgrid-nav.next{right:-6px}
+}
+
+/* ═══ EDITORIAL BLOCKS (Harvest / Fruit Plants / Garden Plants) */
+.edit-sec{padding:var(--section-y) 0}
+.edit-sec:nth-of-type(odd){background:var(--bg-alt)}
+.edit-sec:nth-of-type(even){background:var(--surface)}
+.edit-grid{display:flex;flex-direction:column;gap:var(--gap-lg);align-items:center}
+@media(min-width:1024px){
+  .edit-grid{flex-direction:row;gap:64px}
+  .edit-grid.flip{flex-direction:row-reverse}
+}
+.edit-img{position:relative;width:100%;border-radius:0;overflow:hidden;aspect-ratio:4/3;background:var(--accent-pale);flex:1 1 50%}
+.edit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.edit-img:hover img{transform:scale(1.04)}
+.edit-body{flex:1 1 50%}
+.edit-title{font-family:var(--font-serif);font-size:30px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;color:var(--heading);line-height:1.12;margin-bottom:16px}
+.edit-text{font-family:var(--font-sans);font-size:var(--fs-md);line-height:var(--lh-md);color:var(--body);max-width:85%;margin-bottom:24px}
+
+/* ═══ SECTION — FOOTER */
+.footer{background:var(--text);padding:60px 0 32px;color:#fff}
+.footer-logo-wrap{position:relative;display:block;width:228px;height:44px;overflow:hidden;margin:0 0 16px}
+.footer-logo{position:absolute;left:-25px;top:-121px;width:276px;height:276px;max-width:none;filter:brightness(0) invert(1);opacity:.8}
+.footer-logo-txt{font-family:var(--font-serif);font-size:28px;font-weight:500;color:rgba(255,255,255,.7)}
+.footer-tagline{font-size:var(--fs-sm);line-height:var(--lh-sm);color:rgba(255,255,255,.4);max-width:260px}
+.footer-top{display:grid;grid-template-columns:1fr;gap:32px;margin-bottom:48px}
+@media(min-width:640px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.footer-top{grid-template-columns:2fr 1fr 1fr 1fr}}
+.fcol-title{font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:11px}
+.flinks a{font-size:var(--fs-sm);color:rgba(255,255,255,.4);transition:color .15s}
+.flinks a:hover{color:#fff}
+.footer-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:var(--fs-xs);color:rgba(255,255,255,.3)}
+.fbot-links{display:flex;gap:20px}
+.fbot-links a{color:rgba(255,255,255,.3);transition:color .15s}
+.fbot-links a:hover{color:#fff}
+
+
+/* ═══ CONTACT PAGE */
+.ct-hero{padding:var(--section-y) 0 0;background:var(--surface)}
+.ct-hero .sec-title{margin-bottom:16px}
+.ct-lead{font-family:var(--font-sans);font-size:var(--fs-md);line-height:var(--lh-md);color:var(--body);max-width:560px}
+.ct-cards-sec{padding:var(--gap-lg) 0 var(--section-y);background:var(--surface)}
+.ct-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+@media(min-width:768px){.ct-grid{grid-template-columns:repeat(3,1fr)}}
+.ct-item{display:flex;flex-direction:column;gap:10px;background:var(--surface);padding:44px 32px;transition:background .15s ease-in-out}
+.ct-item:hover{background:var(--bg-alt)}
+.ct-label{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--body)}
+.ct-value{font-family:var(--font-serif);font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:500;color:var(--heading);overflow-wrap:anywhere}
+.ct-hint{font-family:var(--font-sans);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--body)}
+.ct-form-sec{padding:var(--section-y) 0;background:var(--bg-alt)}
+.ct-form-grid{display:flex;flex-direction:column;gap:var(--gap-lg)}
+@media(min-width:1024px){.ct-form-grid{flex-direction:row;gap:64px}.ct-form-intro{flex:1 1 38%}.ct-form{flex:1 1 62%}}
+.ct-form-intro .ct-lead{margin-top:16px}
+.ct-form{display:flex;flex-direction:column;gap:16px}
+.ct-row{display:flex;flex-direction:column;gap:16px}
+@media(min-width:640px){.ct-row{flex-direction:row}}
+.ct-field{flex:1;display:flex;flex-direction:column;gap:6px}
+.ct-field label{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--body)}
+.ct-field input,.ct-field textarea{
+  background:var(--surface);border:1px solid var(--border);border-radius:0;color:var(--heading);
+  padding:13px 14px;font-family:var(--font-sans);font-size:var(--fs-md);transition:border-color .15s ease-in-out;
+}
+.ct-field input:focus,.ct-field textarea:focus{outline:none;border-color:var(--text)}
+.ct-field textarea{resize:vertical;min-height:140px}
+.ct-form .btn{align-self:flex-start}
+.ct-note{font-family:var(--font-sans);font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--body)}
+
+/* ═══ MOBILE RESPONSIVE */
+@media(max-width:639px){
+  :root{--section-y:72px}
+  .btn{padding:12px 20px;white-space:normal}
+  .ct-form .btn{align-self:stretch}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png" alt="HORTCO"
+        onerror="this.outerHTML='<span class=nav-logo-txt>HORTCO</span>'">
+    </a>
+    <ul class="nav-links">
+      <li>
+        <a href="zoila.html">Shop
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="nav-dd">
+          <div class="nav-dd-card">
+            <a href="index.html#products">All Products</a>
+            <a href="zoila.html">ZOILA Indoor Plants</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="index.html#garden-plants">Garden Plants</a></li>
+      <li><a href="index.html#fruit-plants">Fruit Plants</a></li>
+      <li><a href="index.html#harvest">Harvest</a></li>
+      <li class="nav-contact-m"><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-contact-d" href="contact.html">Contact</a>
+      <a class="nav-wa" href="https://wa.me/918078321058" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        <span class="nav-wa-txt">Order Now</span>
+      </a>
+      <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ CONTACT HERO -->
+<section class="ct-hero">
+  <div class="wrap">
+    <h1 class="sec-title">Contact Us</h1>
+    <p class="ct-lead">Questions about a plant, an order or delivery? Message us and we'll help you out.</p>
+  </div>
+</section>
+
+<!-- ═══ CONTACT CARDS -->
+<section class="ct-cards-sec">
+  <div class="wrap">
+    <div class="ct-grid">
+      <a class="ct-item" href="https://wa.me/918078321058" target="_blank" rel="noopener">
+        <span class="ct-label">WhatsApp</span>
+        <span class="ct-value">8078321058</span>
+        <span class="ct-hint">Chat with us or place your order.</span>
+      </a>
+      <a class="ct-item" href="mailto:support.zoila@gmail.com">
+        <span class="ct-label">Email</span>
+        <span class="ct-value">support.zoila@gmail.com</span>
+        <span class="ct-hint">Write to us anytime.</span>
+      </a>
+      <a class="ct-item" href="https://www.instagram.com/zoila.living/" target="_blank" rel="noopener">
+        <span class="ct-label">Instagram</span>
+        <span class="ct-value">@zoila.living</span>
+        <span class="ct-hint">Follow ZOILA for plant inspiration.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MESSAGE FORM -->
+<section class="ct-form-sec">
+  <div class="wrap">
+    <div class="ct-form-grid">
+      <div class="ct-form-intro fade">
+        <h2 class="sec-title">Send a Message</h2>
+        <p class="ct-lead">Tell us what you are looking for. Your message opens in WhatsApp so we can reply to you directly.</p>
+      </div>
+      <form class="ct-form fade" id="contactForm">
+        <div class="ct-row">
+          <div class="ct-field">
+            <label for="ctName">Name</label>
+            <input id="ctName" type="text" placeholder="Your name" required>
+          </div>
+          <div class="ct-field">
+            <label for="ctPhone">Phone</label>
+            <input id="ctPhone" type="tel" placeholder="Your number" required>
+          </div>
+        </div>
+        <div class="ct-field">
+          <label for="ctMsg">Message</label>
+          <textarea id="ctMsg" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit" class="btn">Send on WhatsApp</button>
+        <p class="ct-note">Pressing the button opens WhatsApp with your message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER -->
+<footer class="footer" id="about">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-wrap">
+          <img class="footer-logo"
+            src="wetransfer_hortco-images_2026-11-28_0631/Hortco-logo3-%20png.png"
+            alt="HORTCO" onerror="this.outerHTML='<div class=footer-logo-txt>HORTCO</div>'">
+        </div>
+        <p class="footer-tagline">HORTCO — Growing Better Together.<br><br>WhatsApp: <a href="https://wa.me/918078321058" target="_blank" style="color:rgba(255,255,255,.6)">8078321058</a><br>Email: <a href="mailto:support.zoila@gmail.com" style="color:rgba(255,255,255,.6)">support.zoila@gmail.com</a></p>
+      </div>
+      <div>
+        <div class="fcol-title">Shop</div>
+        <ul class="flinks">
+          <li><a href="index.html#products">All Products</a></li>
+          <li><a href="zoila.html">ZOILA Collection</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-title">Explore</div>
+        <ul class="flinks">
+          <li><a href="index.html#garden-plants">Garden Plants</a></li>
+          <li><a href="index.html#fruit-plants">Fruit Plants</a></li>
+          <li><a href="index.html#harvest">HORTCO Harvest</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-title">Support</div>
+        <ul class="flinks">
+          <li><a href="https://wa.me/918078321058" target="_blank" rel="noopener">Enquire on WhatsApp</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2026 HORTCO. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══ FADE */
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+
+/* ═══ NAV SHADOW ON SCROLL */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>8)},{passive:true});
+
+/* ═══ MOBILE MENU */
+const navBurger=document.getElementById('navBurger');
+if(navBurger){navBurger.addEventListener('click',()=>nav.classList.toggle('menu-open'))}
+document.querySelectorAll('.nav-links > li').forEach(li=>{
+  const topLink=li.querySelector(':scope > a');
+  const dd=li.querySelector('.nav-dd');
+  if(dd){
+    topLink.addEventListener('click',e=>{
+      if(window.matchMedia('(max-width:1279px)').matches){e.preventDefault();li.classList.toggle('open')}
+    });
+    dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('menu-open')));
+  }else{
+    topLink.addEventListener('click',()=>nav.classList.remove('menu-open'));
+  }
+});
+
+/* ═══ CONTACT FORM — opens WhatsApp with the message pre-filled (no backend) */
+const contactForm=document.getElementById('contactForm');
+if(contactForm){
+  contactForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('ctName').value.trim();
+    const phone=document.getElementById('ctPhone').value.trim();
+    const msg=document.getElementById('ctMsg').value.trim();
+    const text='Hi HORTCO! My name is '+name+' ('+phone+'). '+msg;
+    window.open('https://wa.me/918078321058?text='+encodeURIComponent(text),'_blank','noopener');
+    contactForm.reset();
+  });
+}
+</script>
+</body>
+</html>
